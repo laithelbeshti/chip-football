@@ -1,0 +1,16 @@
+# Private: full copies of the boards, which hold Wi-Fi passwords
+backup/
+firmware/team/wifi_password.h
+*.bin
+
+# Made by the tools
+build/
+firmware/team/build/
+firmware/team/page.h
+viewer/replay.js
+viewer/match.html
+viewer/match3d.html
+lesson/brains.js
+kaggle/src/
+kaggle/gpu/
+__pycache__/

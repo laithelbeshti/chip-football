@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chip Football explained</title>
+<meta name="claude:search" content="Interactive lesson on how two small microcontrollers play and learn futsal against each other, season 5 rules. Click through a map of every project file, follow one pass from neural network to radio message to screen, be the referee, break the radio, drag players to change a brain's decision, train a newborn team, and race a laptop against graphics cards. Green pitch look, orange and blue teams. Also: explorable explanation, codebase tour, evolution strategies, lockstep networking, ESP32, Kaggle.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f8ee,#0d1b12);--ink:light-dark(#10251a,#eaf3e4);--dim:light-dark(#4a5f51,#a9bdae);--line:light-dark(#cfd9c8,#2b4434);--box:light-dark(#fff,#14271b);--a:#ff8a1f;--b:#3aa5f0;--at:light-dark(#b04c00,#ffa14d);--bt:light-dark(#0b69ad,#74c3fa);--grass:#17602f;--deep:#0c3a1c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+section,header,footer{padding:clamp(40px,6vw,84px) max(5vw,16px)}
+.in{max-width:1180px;margin:auto}
+.g{background:var(--grass);color:#fff;--ink:#fff;--dim:#d3e8d6;--line:#4f9163;--box:#104a23;--at:#ffc38c;--bt:#b5defc}
+h1,h2,h3,.big,button,select{font-family:"Barlow Condensed","Arial Narrow",sans-serif}
+h1{font-size:clamp(38px,6vw,52px);line-height:1;margin:0;font-weight:800}
+h2{font-size:clamp(32px,4.6vw,46px);line-height:1.05;margin:0 0 14px;font-weight:800;max-width:30ch;text-wrap:balance}
+h3{font-size:24px;line-height:1.15;margin:30px 0 6px;font-weight:800}
+p{margin:0 0 14px;max-width:66ch}a{color:inherit}
+canvas{display:block;width:100%;border-radius:10px}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 44px;align-items:start}
+.two.r{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+@media(max-width:900px){.two,.two.r{grid-template-columns:minmax(0,1fr)}}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0;align-items:center}
+button,select{font-size:19px;font-weight:600;min-height:44px;padding:6px 16px;border-radius:8px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+select option{color:#10251a;background:#fff}
+button.go{background:var(--a);border-color:var(--a);color:#241000}button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.g button[aria-pressed=true]{color:#0c3a1c}
+button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+label{display:grid;gap:4px;font-size:15px;color:var(--dim);flex:1 1 170px;max-width:340px}label b{color:var(--ink)}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--a)}
+header{padding:0;background:var(--deep);color:#fff;--ink:#fff;--dim:#cfe5d3;--bg:#0c3a1c}
+#top{padding:22px max(5vw,16px) 14px;display:flex;flex-wrap:wrap;gap:8px 40px;align-items:end}#top p{margin:0;flex:1 1 320px;color:var(--dim)}
+#stadium{border-radius:0}#wrap{position:relative}
+#board{position:absolute;left:50%;top:10px;transform:translateX(-50%);display:flex;background:#081c0f;border-radius:8px;overflow:hidden;font:800 clamp(18px,2.6vw,28px)/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+#board span{padding:9px 12px}#board .x{background:var(--a);color:#241000}#board .y{background:var(--b);color:#041c2e}
+#under{padding:10px max(5vw,16px) 22px}#say{min-height:28px;font-size:18px;margin:0}
+nav{position:sticky;top:0;z-index:5;background:#081c0f;color:#fff;overflow-x:auto;display:flex;padding:0 max(5vw,16px)}nav a{flex:none;padding:12px 10px;text-decoration:none;font-size:15px;line-height:22px}nav a:hover{text-decoration:underline}
+pre{overflow-x:auto;background:#081c0f;color:#e4f2e2;padding:14px 16px;border-radius:8px;font-size:14px;line-height:1.5;margin:14px 0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+#nums{font-size:13px}#nums td,#nums th{padding:3px 5px;text-align:right;font-weight:400}#nums th:first-child{text-align:left;white-space:nowrap}#nums thead th{color:var(--dim)}#nums .x th{color:var(--at)}#nums .y th{color:var(--bt)}
+td.hot,.rest b.hot{background:var(--a);color:#241000}
+.rest{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:2px 14px;font-size:13px;margin-top:10px}.rest div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line)}.rest b{font-weight:600;font-variant-numeric:tabular-nums}
+.big{font-size:clamp(34px,5vw,56px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.key{border-top:3px solid var(--a);padding-top:12px;margin:20px 0 0;font-size:19px;max-width:60ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;margin:22px 0}.facts div{font-size:15px;color:var(--dim)}.facts .big{color:var(--ink);display:block;margin-bottom:4px}
+.strip{display:flex;height:56px;border-radius:8px;overflow:hidden;margin:10px 0 4px}.strip button{border:0;border-right:2px solid var(--bg);border-radius:0;padding:0;min-width:0;height:56px;color:#10251a}
+.opts{display:grid;gap:4px;margin-top:10px}.opts button{display:grid;grid-template-columns:92px minmax(0,1fr) 56px;gap:10px;align-items:center;text-align:left;font:600 15px/1.2 Barlow,sans-serif;border-width:1px;border-color:var(--line);padding:4px 10px;min-height:44px}.opts i{display:block;height:12px;background:var(--dim);border-radius:3px}.opts .win i{background:var(--a)}.opts span:last-child{text-align:right}
+.bar{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:6px 14px;align-items:center;margin:14px 0}.bar span{font-size:15px}.bar div{background:var(--line);border-radius:4px;height:32px}.bar i{display:block;height:32px;border-radius:4px;font:800 20px/32px "Barlow Condensed",sans-serif;text-align:right;padding-right:8px;color:#10251a;white-space:nowrap}
+@media(max-width:560px){.bar{grid-template-columns:minmax(0,1fr)}}
+.steps{list-style:none;margin:18px 0;padding:0;display:grid;gap:14px}.steps li{border-left:6px solid var(--line);padding:2px 0 2px 14px}.steps li.on{border-color:var(--a)}.steps b{display:block;font:800 22px/1.2 "Barlow Condensed",sans-serif}
+.q{padding:18px 0;border-top:1px solid var(--line)}.q p:first-child{font-weight:600;font-size:19px}.q .ctl{margin:8px 0}.q button{font:600 16px/1.3 Barlow,sans-serif;text-align:left}.q button.ok{background:#8fdc9d;color:#0c3a1c;border-color:#8fdc9d}.q button.no{background:#ffb3a3;color:#4a1004;border-color:#ffb3a3}
+code{overflow-wrap:anywhere;font-size:.92em}
+.note{font-size:15px;color:var(--dim)}
+#atlas{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 34px;margin:18px 0}#atlas>canvas{position:absolute;inset:0;pointer-events:none;border-radius:0}
+.zone{display:flex;flex-direction:column;gap:9px}.zone>b{font:800 20px/1.1 "Barlow Condensed",sans-serif}.zone>small{font-size:14px;color:var(--dim);margin:-6px 0 4px}
+.zone button{position:relative;z-index:1;font:600 15px/1.2 Barlow,sans-serif;background:var(--box);border:2px solid var(--line);padding:6px 9px;text-align:left;overflow-wrap:anywhere}.zone button:hover{border-color:var(--ink)}
+.zone button.sel,.zone button.sel[aria-pressed=true]{background:#ffe94a;border-color:#ffe94a;color:#10251a}.zone button.feeds{border-color:var(--b)}.zone button.far{opacity:.62}.zone button.far:hover,.zone button.far:focus-visible{opacity:1}.zone button.out{border-color:var(--a)}
+#card{background:var(--box);border-radius:10px;padding:clamp(16px,2.4vw,28px);min-height:340px}#card pre{font-size:15px}
+.trip{border-bottom:1px solid var(--line);margin-bottom:20px;padding-bottom:6px}.where{font-size:15px;color:var(--dim);margin:0 0 4px}.tell{font-size:21px;line-height:1.4}
+dl{display:grid;grid-template-columns:86px minmax(0,1fr);gap:6px 12px;margin:0}dt{color:var(--dim);font-size:15px}dd{margin:0}
+.lks{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}.lks span{flex:0 0 100%;font-size:15px;color:var(--dim)}.lk{font:600 14px/1.2 Barlow,sans-serif;min-height:44px;border-width:1px;padding:4px 10px}
+@media(max-width:900px){#atlas{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:560px){#atlas{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 26px}}
+#fTabs button{flex:1 1 auto;font-size:17px;padding:6px 10px}#fC{min-height:190px;white-space:pre}
+.leag{list-style:none;padding:0;display:grid;gap:12px}.leag b{display:flex;align-items:center;gap:10px;font-weight:600}.leag i{display:flex;gap:3px;flex:none}.leag u{width:12px;height:22px;border-radius:3px;background:var(--c)}
+.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:4px 36px}.words h3{margin:18px 0 2px}.words p{margin-bottom:4px}
+h3.l{font-size:34px;margin-top:44px}
+</style></head><body>
+<header>
+<div id="top"><h1>Chip Football,<br>from the inside</h1><p>Two microcontrollers, each the brain of one team, playing futsal by radio and learning while nobody watches. The match below is not a video. Your browser is running the boards' real rules, with the brains I installed on them on 16 December.</p></div>
+<div id="wrap"><canvas id="stadium" role="img" aria-label="Live 5-a-side match in a floodlit stadium"></canvas><div id="board"><span class="x">C3</span><span id="sc">0 - 0</span><span class="y">C6</span><span id="ck">0:00</span></div></div>
+<div id="under"><p id="say" aria-live="off"></p>
+<div class="ctl"><button class="go" id="hPlay">Pause</button><button id="hNew">New match</button><button id="hSpeed">Speed 1x</button>
+<label>C3 United's brain<select id="ha"></select></label><label>Sporting C6's brain<select id="hb"></select></label></div>
+<p class="note">Try "Newborn" against anyone. It has random weights: over 3,000 matches, today's C3 beat it 99% of the time.</p></div>
+</header>
+<nav aria-label="Chapters"><a href="#files">Every file</a><a href="#follow">Follow a pass</a><a href="#world">The match</a><a href="#drift">One millimetre</a><a href="#rules">The rules</a><a href="#radio">The radio</a><a href="#brain">The brain</a><a href="#evolve">Evolution</a><a href="#cheat">How they cheat</a><a href="#night">The night</a><a href="#kaggle">Kaggle</a><a href="#chip">The chips</a><a href="#quiz">Test yourself</a></nav>
+
+<section id="files"><div class="in"><h2>Every file, and who talks to whom</h2>
+<p>This is your whole project folder. Tap a file to see what it does, with a real line from inside it. Blue wires bring things in, orange wires carry things out.</p>
+<p><b>Or take a trip.</b> Pick something you do, and follow it from file to file.</p>
+<div class="ctl" id="trips"></div>
+<div id="atlas"></div>
+<div id="card" aria-live="polite"></div>
+<p class="key">Notice who sits in the middle: <code>core/match.h</code>. The laptop, both boards and the graphics cards all run that one file. It's the reason they can check each other's work.</p>
+<p class="note" style="margin-top:14px">Not on the map: <code>backup/</code> keeps old seasons and the boards' original contents, <code>build/</code> is compiled stuff you can always make again, and <code>lesson/</code> is this page.</p>
+</div></section>
+
+<section id="follow" class="g"><div class="in"><h2>Follow one pass through the whole machine</h2>
+<p>I just played a match in your browser and stopped at the instant a C6 player decides to pass. Every number here comes from that moment. Walk through it in nine steps.</p>
+<div class="ctl" id="fTabs"></div>
+<div class="two r"><div><canvas id="followC" role="img" aria-label="The pass, shown on the pitch"></canvas><div class="ctl"><button id="fB">Back</button><button class="go" id="fN">Next</button></div></div>
+<div><p class="where" style="font-family:monospace" id="fFile"></p><h3 style="margin-top:0" id="fT"></h3><p id="fP"></p><pre id="fC"></pre></div></div>
+</div></section>
+
+<section id="world"><div class="in"><h2>The whole match is just 108 numbers</h2>
+<div class="two"><div>
+<p>There's no football inside the chip. There are 108 whole numbers. Eight for each of the ten players, and 28 for the ball, the score, the clock, the fouls and the dice.</p>
+<p>Twenty times a second, one function called <code>step()</code> reads all 108 and writes the next 108. That's one <b>tick</b>. A match is 4,800 of them. Press the button and watch which numbers change.</p>
+<div class="ctl"><button class="go" id="w1">1 tick</button><button id="w20">1 second</button><button id="wp" aria-pressed="false">Slow motion</button></div>
+<canvas id="worldC" role="img" aria-label="The match seen from above"></canvas>
+<h3>What one tick does</h3>
+<ol class="steps"><li><b>Everyone moves</b>Speed changes by at most 40 mm per tick, so players need time to turn. Top speed is 300 mm per tick, which is 6 m/s. With the ball it's a quarter less, and tired legs are slower.</li><li><b>Bodies push apart</b>Two players can't be within 60 cm of each other.</li><li><b>The ball</b>If someone has it, he carries it, kicks it or gets tackled. A defender who is goal side wins it 30% of the time per tick. From behind it's 4%, and a foul is just as likely. A loose ball rolls, slows, flies and bounces.</li></ol>
+</div><div><div class="scroll"><table id="nums"></table></div><div class="rest" id="rest"></div>
+<h3>The fingerprint</h3><p>All 108 numbers get mashed into one, called a <b>hash</b>. Change anything, however small, and the hash becomes completely different. It's how two chips can check they have the same match by comparing 4 bytes.</p>
+<div class="big" id="hash"></div><div class="ctl"><button id="wm">Move the ball 1 mm</button></div><p class="note" id="hashSay"></p></div></div>
+</div></section>
+
+<section id="drift" class="g"><div class="in"><h2>One millimetre is enough to change the result</h2>
+<div class="two r"><div><canvas id="driftC" role="img" aria-label="Two copies of one match drawn over each other"></canvas><canvas id="driftG" role="img" aria-label="Distance between the two copies over time" style="margin-top:12px"></canvas>
+<div class="ctl"><button class="go" id="dN">Nudge one striker by 1 mm</button><button id="dR">Start again</button><button id="dS">Speed 2x</button></div></div>
+<div><p>Here are <b>two copies of the same match</b>, same brains, same dice. Solid players are copy A, rings are copy B. They overlap perfectly, so it looks like one match.</p><p>Now nudge one player in copy B by a single millimetre.</p>
+<div class="facts"><div><span class="big" id="dA">0-0</span>Copy A</div><div><span class="big" id="dB">0-0</span>Copy B</div></div><p id="dSay"></p>
+<p>Tiny differences feed on themselves: a slightly different angle, then a different pass, then a different match. That's <b>chaos</b>, the same reason nobody can forecast the weather a month ahead.</p>
+<p class="key">So your chips never use decimals. Chips and compilers can round 0.1 + 0.2 differently in the last digit, and one last digit is all it takes. Whole numbers have no last digit to argue about.</p></div></div>
+</div></section>
+
+<section id="rules"><div class="in"><h2>Real futsal, written as arithmetic</h2>
+<p>Season 5 gave the ball a height and the match a referee. Headers, corners, kick-ins, fouls, penalties, the back-pass rule and the four seconds are all plain additions and comparisons in <code>core/match.h</code>.</p>
+<h3>Flying is one number going up and down</h3>
+<p>Each tick, the ball's height grows by its climb, and the climb shrinks by 25. That's gravity. It's all you need for a lob. Move the defender and see whether he can stop it.</p>
+<div class="ctl" id="flyK"></div>
+<canvas id="flyC" role="img" aria-label="Side view of the ball's path past a defender"></canvas>
+<div class="two"><div class="ctl"><label><span>Length of the kick: <b id="flyDv"></b></span><input type="range" id="flyD" min="5" max="16" value="11"></label><label><span>Defender stands at: <b id="flyMv"></b></span><input type="range" id="flyM" min="1" max="15" value="5"></label></div>
+<div><p style="margin-top:14px"><span class="big" id="flyZ"></span> above the floor when it reaches him.</p><p id="flySay" style="min-height:78px"></p></div></div>
+<h3 class="l">You are the referee</h3>
+<p>C3 fouls a C6 player. Tap the pitch to choose where, and set how many fouls C3 already made this half. What's the punishment?</p>
+<div class="two r"><div><canvas id="refC" role="img" aria-label="Pitch where you place a foul"></canvas></div><div><label style="max-width:none"><span>C3's fouls so far this half: <b id="refNv"></b></span><input type="range" id="refN" min="0" max="7" value="2"></label><div class="big" id="refT"></div><p id="refP" style="margin-top:10px;min-height:110px"></p><button id="refR">Random foul</button></div></div>
+<p class="note" style="margin-top:16px">Yellow ball: where play starts again. Dashed circle: 5 metres.</p>
+</div></section>
+
+<section id="radio" class="g"><div class="in"><h2>They never send the match, only their intentions</h2>
+<div class="two"><div><p>If one chip ran the match and told the other, it would be the referee and a player. Unfair. So <b>both chips run the whole match</b>, and only swap what their own five players want to do: run this way, kick that way. That's 30 bytes, ten times a second. It's called <b>lockstep</b>.</p>
+<p>The rule: <b>nobody plays turn 41 until they hold both teams' moves for turn 41.</b> Same start, same moves, same rules, so the two copies stay identical without ever sending a position.</p></div>
+<div><p>But radio loses messages. Break the link and see what happens. First lose 60% of messages with repeats on. Then turn the repeats off.</p>
+<div class="ctl"><label><span>Messages lost: <b id="rlv">20%</b></span><input type="range" id="rl" min="0" max="90" step="5" value="20"></label><label><span>Time: <b id="rtv">10x slower</b></span><input type="range" id="rt" min="1" max="20" value="10"></label></div>
+<div class="ctl"><button id="rr" aria-pressed="true">Repeat the last 4 turns</button><button id="rx">Restart</button></div></div></div>
+<canvas id="radioC" role="img" aria-label="Two chips sending each other messages"></canvas>
+<p id="rSay" style="margin-top:12px;min-height:54px"></p>
+<div class="two"><div><h3>Why exactly four?</h3><p>A chip can be at most two turns ahead before it has to wait. From there it's already sending its move for the turn after. Its rival may still need the move from three turns earlier. Newest plus three older makes four. Repeat only three and a run of bad luck can freeze the match for good.</p><h3>Why there's no lag</h3><p>A move decided now is played one turn later. Those 100 ms hide the radio's travel time, so a normal delay never shows.</p></div>
+<div><h3>The 146-byte message</h3><p class="note">Tap a part.</p><div class="strip" id="strip"></div><p id="stripSay" style="min-height:80px"></p></div></div>
+<p class="key">The dice are shared too. Each chip picks a random number, both mix the two the same way, and the result seeds the dice. Neither can cheat, and both roll the same "luck" all match.</p>
+</div></section>
+
+<section id="brain"><div class="in"><h2>Inside a player's head</h2>
+<p>A player with the ball lists his options: 8 directions to run, low and high shots at both corners, and a pass or a lob to each teammate. A tiny neural network gives each a score. He takes the best. <b>Drag any player</b> and watch the decision change.</p>
+<div class="two r"><div><canvas id="brainC" style="touch-action:none;cursor:grab" role="img" aria-label="Pitch with draggable players and scored options"></canvas>
+<div class="ctl"><label>Whose brain<select id="bb"></select></label><label><span>He has had the ball for <b id="bhv">0.6 s</b></span><input type="range" id="bh" min="1" max="30" value="12"></label></div>
+<div class="ctl"><button class="go" id="bN">Another real moment</button><button id="bC">Clear shot</button><button id="bP">Surrounded</button></div></div>
+<div><p id="bSay" style="min-height:54px"></p><div class="opts" id="opts"></div></div></div>
+<h3 id="netT">How that score was made</h3><p>The option becomes 18 signals between -1 and 1. They flow through 12 hidden neurons, and also straight to the score. Orange pushes the score up, blue pulls it down, and thicker means stronger. Pick another option above to compare.</p>
+<canvas id="netC" role="img" aria-label="Neural network with live signal values"></canvas>
+<div class="two"><pre>score = 0
+for each of 12 hidden neurons:
+    sum   = w1*in1 + w2*in2 + ... + w18*in18
+    sum   = clamp(sum, -1, +1)
+    score = score + sum * weight
+score = score + (direct weight * each input)</pre><div><p>That's the entire network: multiply, add, clamp. All in whole numbers, where 1024 means 1.0.</p><p>A second network of the same size moves the players <b>without</b> the ball. Together they're <b>492 weights</b>. Two bytes each, plus two bytes for how many players get back to defend, makes a brain of <b>986 bytes</b>.</p><p>Some things are instinct, written by hand: goalkeeping, pressing the ball, getting back, heading, and the aim of a kick.</p></div></div>
+</div></section>
+
+<section id="evolve" class="g"><div class="in"><h2>Nobody tells them how to play</h2>
+<p>They start by copying a coach, like a kid copying homework. But a copy is never better than the original. There's no list of right answers, because nobody knows the right move. All we have is the final score. So the brain learns by <b>evolution strategies</b>: change it a little at random, play, keep what helped.</p>
+<div class="two r"><div><canvas id="hillC" role="img" aria-label="Landscape of scores with nudges and steps"></canvas></div>
+<div><h3>With two weights, you can see it</h3><p>Imagine a brain with only two weights. Every spot here is a different brain, and brighter means it plays better. The learner <b>can't see the map</b>. It only gets a noisy score for the spots it tries.</p><p>Each nudge is tried in <b>both directions</b>. If plus beats minus, lean that way. Add up all the leans and take one step.</p>
+<div class="ctl"><button class="go" id="e1">One update</button><button id="eR" aria-pressed="false">Keep going</button><button id="e0">New start</button></div>
+<div class="ctl"><label><span>Luck in each match: <b id="eLv">some</b></span><input type="range" id="eL" min="0" max="100" value="30"></label><label><span>Pairs of nudges: <b id="ePv">8</b></span><input type="range" id="eP" min="1" max="24" value="8"></label></div><p id="eSay" class="note">A simplified drawing. The real map has 492 directions, not two.</p></div></div>
+<h3 class="l">Now do it for real: raise a newborn team</h3>
+<div class="two"><div><p>This is the real learner from <code>core/learner.h</code>, running in this page. It starts with random weights and plays practice matches against its untrained twin. Each update is 24 nudges, both ways, so 48 half matches.</p>
+<div class="ctl"><button class="go" id="tGo">Start training</button><button id="tW" disabled>Watch it play its twin</button><button id="tX" disabled>Reset</button></div>
+<div class="facts"><div><span class="big" id="tM">0</span>half matches played</div><div><span class="big" id="tG">0.0</span>goals better than its twin, per half</div></div><p id="tSay">Give it about ten updates.</p></div>
+<div><canvas id="trainG" role="img" aria-label="Training progress chart"></canvas><canvas id="trainW" role="img" aria-label="All 492 weights as coloured cells" style="margin-top:12px"></canvas><p class="note" style="margin-top:8px">All 492 weights. Orange is positive, blue is negative. This is literally the whole brain.</p></div></div>
+<div id="tMatch" hidden><canvas id="tC" role="img" aria-label="Your trained team against its untrained twin" style="margin-top:14px"></canvas><p class="big" id="tS" style="margin-top:10px">0 - 0</p><p class="note">Orange is the team you just trained. Blue is the newborn it started as.</p></div>
+</div></section>
+
+<section id="cheat"><div class="in"><h2>They don't learn football. They learn your rules</h2>
+<p>This is the most important idea here, and you spotted it yourself by watching. A learner does whatever scores best under the rules it's given, even when it looks nothing like football. It's called <b>reward hacking</b>.</p>
+<ol class="steps"><li class="on"><b>Season 1: shoot from everywhere</b>Instant shots cost nothing, so they blasted the moment they touched the ball. The fix: a kick right after a touch is wild, then settles.</li><li class="on"><b>Season 2: one man does everything</b>That fix also made quick <i>passes</i> wild, so running alone became the smart choice. You caught it by watching. Nine different rewards for passing failed.</li><li class="on"><b>Season 3: I fooled myself</b>Players got zones, and my counter said passing was back. It was counting full-power shots that happened to hit a teammate. Passes that a player <i>chose</i>: zero.</li><li class="on"><b>Season 4: change the rules, not the reward</b>Slower with the ball, fewer lucky tackles, better keepers, tired legs. Newborns first copy a coach who passes. Now they pass. You then saw them defend with one man, and that got fixed too.</li><li class="on"><b>Season 5: the real futsal rules</b>New rules, new tricks: at first lobs were so good that they played 81 to 97 a match. Bringing a lob down is now harder, and it's 1.7.</li></ol>
+<h3 class="l">The test that found the cause</h3><p>Take one hand-written coach. Let him play himself, but forbid one side to pass. No learning involved. If passing loses here, no reward will ever teach it.</p><div id="tries"></div>
+<h3 class="l">Feel the accuracy rule</h3>
+<div class="two r"><div><canvas id="kickC" role="img" aria-label="Where 400 kicks end up"></canvas></div><div><p>400 kicks with the real formulas. Pick "10 m pass", slide to the shortest time, then switch between the rules.</p><div class="ctl"><button id="kNow" aria-pressed="true">Today's rule</button><button id="kOld" aria-pressed="false">Season 2's rule</button></div><div class="ctl"><button id="kS" aria-pressed="true">Shot</button><button id="kP" aria-pressed="false">10 m pass</button></div>
+<div class="ctl"><label><span>Time on the ball: <b id="kHv"></b></span><input type="range" id="kH" min="5" max="14" value="5"></label><label id="kDl"><span>Distance: <b id="kDv"></b></span><input type="range" id="kD" min="4" max="20" value="10"></label></div>
+<div class="big" id="kR"></div><p id="kSay"></p></div></div>
+<p class="key">When a learner does something silly, don't ask "why is it so stupid?" Ask "what did I make profitable?"</p>
+</div></section>
+
+<section id="night" class="g"><div class="in"><h2>What the boards do while you sleep</h2>
+<p>The live match needs only a sliver of the chip's time. In the gaps, each chip plays private practice matches to improve its own brain.</p>
+<div class="two"><div><ol class="steps" id="loop"><li><b>Practise</b>8 updates of 48 half matches. Three quarters against the rival's newest brain, the rest against two hand-written coaches.</li><li><b>First exam</b>The student and the champion each play the same 100 fresh half matches.</li><li><b>Second exam</b>Passed? Then 400 more, with a stricter mark. Luck rarely strikes twice.</li><li><b>Save and send</b>A new champion goes into flash memory, so it survives a power cut. Then it's sent to the rival in 5 pieces, who starts studying it.</li></ol>
+<p>Practice plus the first exam is 584 half matches. At 46 a minute, the C3 needs about 13 minutes for that. The C6 does 55 a minute.</p></div>
+<div><h3 style="margin-top:0">Try the exam</h3><p>Football is full of luck, so a worse student can win by accident. Set how much better the student <i>really</i> is, then hold exams.</p>
+<div class="ctl"><button id="xEasy" aria-pressed="true">One exam (old)</button><button id="xStrict" aria-pressed="false">Two exams (now)</button></div>
+<label style="max-width:none"><span>Real improvement: <b id="xIv"></b></span><input type="range" id="xI" min="-40" max="80" value="0"></label><div class="ctl"><button class="go" id="xGo">Examine a student</button><button id="xMany">Examine 200</button></div>
+<canvas id="examC" role="img" aria-label="Exam results and pass mark"></canvas><p id="xSay" style="margin-top:10px;min-height:78px"></p><p class="note">Simplified: it assumes the gap between student and champion varies by about 2 goals from match to match.</p></div></div>
+<h3 class="l">The night that made them worse</h3><p>On the night of 15 December the boards held 143 exams and passed 10 students. In the morning I tested the result over 8,000 matches per team. Both had got <b>worse</b>.</p>
+<div class="facts"><div><span class="big">-0.23</span>goals a match, C3 after the night</div><div><span class="big">-0.16</span>goals a match, C6 after the night</div><div><span class="big">1 in 6</span>students who are no better pass one exam by luck</div><div><span class="big">1 of 96</span>exams passed with the strict rule, in four simulated nights</div></div>
+<p>The one student who passed the strict exams was 0.09 goals better against the C6, and 0.18 <i>worse</i> against his own older self. He got better at one rival, not at football. That's <b>overfitting</b>, the same as memorising last year's exam.</p>
+<p class="key">So now the boards almost never get worse, but they improve slowly too. Big jumps need far more practice matches, and that's what Kaggle is for.</p>
+</div></section>
+
+<section id="kaggle"><div class="in"><h2>A computer far away is playing for you</h2>
+<p>A processor plays a few matches at once, very fast. A graphics card plays thousands at once, each one slower. Training needs a huge number of separate matches, so the card wins by a mile.</p>
+<canvas id="raceC" role="img" aria-label="Race between four computers playing half matches"></canvas>
+<div class="ctl"><button id="raceGo">Race again</button><span class="note">Who plays 368,640 half matches first? That's 15 rounds of tonight's training, shown 60 times faster. Speeds measured on 16 December.</span></div>
+<div class="two"><div><h3>Who do they practise against?</h3><p>Every copy plays 16 half matches per round. The mix matters more than you'd think.</p><ul class="leag" id="leag"></ul></div>
+<div><h3>One round of training</h3><ol class="steps"><li><b>Make 768 copies of each team</b>384 random nudges, each tried both ways.</li><li><b>Play 24,576 half matches</b>C3 on one card, C6 on the other, at the same time.</li><li><b>Rank the copies</b>Only the order counts, so one lucky 7-0 can't take over.</li><li><b>Lean and swap</b>Take one step, show the rival your new brain, repeat.</li></ol></div></div>
+<h3 class="l">What 8 minutes did</h3><p>A short trial run, tested afterwards on your laptop over 3,000 matches per pairing.</p><div id="trial"></div>
+<p>You can watch those trial brains: pick "after 8 min on Kaggle" at the top of the page. Against each other they're almost perfectly even.</p>
+<p class="key">Two private 11-hour runs started on 16 December: one with today's 12 neurons, one with 24. I can't promise the result. Bigger brains didn't help in earlier, shorter tests.</p>
+</div></section>
+
+<section id="chip" class="g"><div class="in"><h2>A tenth of a second, as the chip sees it</h2>
+<p>Every turn lasts 100 ms. Thinking for five players takes about half of one. The rest is free for learning, except when something urgent interrupts.</p>
+<canvas id="cpuC" role="img" aria-label="How the chip spends each 100 millisecond turn"></canvas>
+<div class="facts"><div><span class="big">~0.5 ms</span>typical thinking time per turn</div><div><span class="big">1.8 ms</span>slowest I saw</div><div><span class="big">986 bytes</span>one whole brain</div><div><span class="big">46 / 55</span>practice halves a minute, C3 / C6</div></div>
+<div class="two"><div><h3>Three times faster for free</h3><p>On 15 December the C3 managed 15.6 practice halves a minute. Same chip, same football, now 46. Rewriting the sums helped a little. The big win was <i>where</i> the code lives: flash memory is slow, so the busiest functions now sit in fast memory. That's what <code>CF_HOT</code> means in the code.</p></div><div><h3>Trust nobody, replay everything</h3><p>After a match, the laptop replays all 4,800 ticks by itself and compares. This page had to pass the same kind of test: 196 matches, 940,800 ticks, every hash identical to the C++ version.</p></div></div>
+<h3>The live page</h3><p>The C6 makes its own Wi-Fi network and serves a page of 6 KB. Your phone asks for news four times a second. It can watch, but it can't touch the match.</p>
+</div></section>
+
+<section id="quiz"><div class="in"><h2>Words you can now use at dinner</h2><div class="words" id="words"></div>
+<h2 style="margin-top:70px">Could you explain it to a friend?</h2><p>Ten questions. Wrong answers explain themselves too.</p><div id="qs"></div><p class="big" id="qScore" style="margin-top:20px">0 of 10</p>
+<h3 class="l">The 30-second version</h3><p style="font-size:20px">Two chips each run the same futsal match in whole numbers. They only swap what their players want to do, so both copies stay identical. Each team's choices come from a 986-byte neural network. To improve it, a learner nudges it at random, plays thousands of matches, and keeps what works: slowly on the chips, quickly on graphics cards. One file holds the rules for all of them. And whatever those rules reward is exactly what they learn.</p></div></section>
+<footer class="g"><div class="in"><p style="margin:0">Project facts measured from 14 to 16 December 2026. The matches, brains, kicks, rules and training on this page are the real code. The two-weight map, the exam luck, the chip timeline and the slowed-down radio are simplified to make them visible.</p></div></footer>
+
+<script id="engine">
+/*ENGINE*/
+/*BRAINS*/
+</script>
+<script>{
+/*APP*/
+}</script></body></html>

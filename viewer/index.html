@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chip Football</title>
+<style>
+  :root { --a: #ffb02e; --b: #58c4ff; --ink: #f2f5ee; --dim: #9fb0a3; --bg: #0d1712; --panel: #15231b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.4 system-ui, sans-serif; }
+  main { max-width: 1080px; margin: 0 auto; padding: 16px; }
+  header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; margin-bottom: 12px; }
+  .team { font-size: clamp(16px, 3vw, 26px); font-weight: 700; }
+  .team.a { color: var(--a); text-align: right; }
+  .team.b { color: var(--b); }
+  .score { text-align: center; font-variant-numeric: tabular-nums; }
+  #score { font-size: clamp(30px, 6vw, 52px); font-weight: 800; line-height: 1; white-space: nowrap; }
+  #clock { color: var(--dim); font-size: 14px; }
+  canvas { display: block; width: 100%; border-radius: 10px; }
+  #say { min-height: 28px; margin: 12px 0; text-align: center; font-size: 18px; }
+  .controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  button { background: var(--panel); color: var(--ink); border: 1px solid #2c4436; border-radius: 8px; padding: 8px 14px; font: inherit; cursor: pointer; }
+  button:hover { background: #1d3126; }
+  button:focus-visible, input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .track { position: relative; flex: 1 1 240px; padding-top: 12px; }
+  #seek { width: 100%; margin: 0; accent-color: var(--ink); }
+  .mark { position: absolute; top: 0; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; }
+  table { width: 100%; max-width: 460px; margin: 18px auto 0; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  td { padding: 5px 8px; text-align: center; border-top: 1px solid #22362b; }
+  h2 { font-size: 18px; text-align: center; margin: 26px 0 0; }
+  #season table { margin-top: 8px; }
+  #results { text-align: center; color: var(--dim); font-size: 14px; }
+  td:nth-child(2) { color: var(--dim); }
+  td:first-child, td:last-child { width: 30%; font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="team a" id="nameA"></div>
+    <div class="score"><div id="score">0 - 0</div><div id="clock">0:00</div></div>
+    <div class="team b" id="nameB"></div>
+  </header>
+  <canvas id="pitch" width="1680" height="880" role="img" aria-label="Live view of the match from above"></canvas>
+  <div id="say"></div>
+  <div class="controls">
+    <button id="play">Pause</button>
+    <button id="speed">Speed 1x</button>
+    <button id="goal">Next goal</button>
+    <div class="track" id="track"><input id="seek" type="range" min="0" value="0" step="1" aria-label="Match time"></div>
+  </div>
+  <table id="stats"></table>
+  <section id="season" hidden>
+    <h2>Season</h2>
+    <table id="table"></table>
+    <p id="results"></p>
+  </section>
+</main>
+<script src="replay.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+// Live matches start empty and fill up as the chips play.
+const LIVE = !!window.LIVE;
+const R = LIVE ? { names: ["C3 United", "Sporting C6"], tps: 20, tpf: 2, ticks: 4800, frames: [], events: [] } : window.REPLAY;
+if (!R) {
+  $("say").textContent = "No match found. Run: make play";
+} else {
+  const COLORS = ["#ffb02e", "#58c4ff"];
+  const ROLE = ["the keeper", "the defender", "the left winger", "the right winger", "the striker"];
+  const cv = $("pitch"), g = cv.getContext("2d");
+  const L = 4000, W = 2000, S = 0.4, OX = 40, OY = 40;   // replay is in cm
+  const X = x => OX + x * S, Y = y => OY + y * S;
+  const team = p => p < 5 ? 0 : 1;
+  const last = LIVE ? R.ticks : (R.frames.length - 1) * R.tpf;
+  let startScore = [0, 0];
+  const facing = [];
+  const goals = R.events.filter(e => e.k === "goal");
+  const scoredBy = [];
+  const speeds = [1, 2, 4, 8];
+  let tick = 0, playing = true, si = 0, before = performance.now();
+
+  $("nameA").textContent = R.names[0];
+  $("nameB").textContent = R.names[1];
+  $("seek").max = last;
+  function markGoal(e, i) {
+    scoredBy[i] = e.s[0] > (i ? goals[i - 1].s[0] : startScore[0]) ? 0 : 1;
+    const d = document.createElement("span");
+    d.className = "mark";
+    d.style.left = 100 * e.t / last + "%";
+    d.style.background = COLORS[scoredBy[i]];
+    d.title = "Goal: " + R.names[scoredBy[i]];
+    $("track").append(d);
+  }
+  goals.forEach(markGoal);
+
+  function pitch() {
+    g.fillStyle = "#0d1712"; g.fillRect(0, 0, cv.width, cv.height);
+    for (let i = 0; i < 10; i++) {
+      g.fillStyle = i % 2 ? "#23613a" : "#276b40";
+      g.fillRect(X(i * L / 10), Y(0), L / 10 * S + 1, W * S);
+    }
+    g.strokeStyle = "rgba(255,255,255,.75)"; g.lineWidth = 3;
+    g.strokeRect(X(0), Y(0), L * S, W * S);
+    g.beginPath(); g.moveTo(X(L / 2), Y(0)); g.lineTo(X(L / 2), Y(W)); g.stroke();
+    g.beginPath(); g.arc(X(L / 2), Y(W / 2), 300 * S, 0, 7); g.stroke();
+    g.beginPath(); g.arc(X(0), Y(W / 2), 600 * S, -Math.PI / 2, Math.PI / 2); g.stroke();
+    g.beginPath(); g.arc(X(L), Y(W / 2), 600 * S, Math.PI / 2, 1.5 * Math.PI); g.stroke();
+    g.fillStyle = "rgba(255,255,255,.3)";
+    g.fillRect(X(0) - 28, Y(W / 2 - 150), 28, 300 * S);
+    g.fillRect(X(L), Y(W / 2 - 150), 28, 300 * S);
+    g.strokeStyle = "rgba(255,255,255,.35)"; g.lineWidth = 1;  // nets
+    for (const x0 of [X(0) - 28, X(L)]) {
+      for (let x = 0; x <= 28; x += 7) { g.beginPath(); g.moveTo(x0 + x, Y(W / 2 - 150)); g.lineTo(x0 + x, Y(W / 2 + 150)); g.stroke(); }
+      for (let y = 0; y <= 300; y += 20) { g.beginPath(); g.moveTo(x0, Y(W / 2 - 150 + y)); g.lineTo(x0 + 28, Y(W / 2 - 150 + y)); g.stroke(); }
+    }
+  }
+
+  function draw() {
+    const f = Math.min(tick / R.tpf, R.frames.length - 1), i = Math.floor(f);
+    const a = R.frames[i], b = R.frames[Math.min(i + 1, R.frames.length - 1)];
+    // Don't slide players across the pitch when they reset for a kick-off.
+    let jump = false;
+    for (let p = 0; p < 10; p++)
+      if (Math.hypot(b[p * 2] - a[p * 2], b[p * 2 + 1] - a[p * 2 + 1]) > 200) jump = true;
+    const k = jump ? 0 : f - i, at = n => a[n] + (b[n] - a[n]) * k;
+    pitch();
+    const owner = a[22], was = R.frames[Math.max(0, i - 2)];
+    for (let p = 0; p < 10; p++) {
+      const x = X(at(p * 2)), y = Y(at(p * 2 + 1));
+      const vx = b[p * 2] - was[p * 2], vy = b[p * 2 + 1] - was[p * 2 + 1], v = Math.hypot(vx, vy);
+      if (v > 8 && v < 400) facing[p] = Math.atan2(vy, vx);
+      const way = facing[p] ?? (p < 5 ? 0 : Math.PI);
+      g.fillStyle = "rgba(0,0,0,.28)";
+      g.beginPath(); g.ellipse(x + 3, y + 6, 19, 15, 0, 0, 7); g.fill();
+      // Boots: they swing with the stride, and show which way he faces.
+      const stride = Math.sin(tick * 1.1 + p * 2) * Math.min(1, v / 50) * 11, cw = Math.cos(way), sw = Math.sin(way);
+      g.fillStyle = "#141414";
+      for (const side of [-1, 1]) {
+        const ahead = 13 + side * stride;
+        g.beginPath(); g.ellipse(x + cw * ahead - sw * side * 8, y + sw * ahead + cw * side * 8, 9, 5, way, 0, 7); g.fill();
+      }
+      g.fillStyle = COLORS[team(p)];
+      g.beginPath(); g.arc(x, y, 18, 0, 7); g.fill();
+      g.lineWidth = p === owner ? 5 : 2;
+      g.strokeStyle = p === owner ? "#fff" : "rgba(0,0,0,.5)"; g.stroke();
+      g.fillStyle = "#10201a"; g.font = "700 18px system-ui"; g.textAlign = "center"; g.textBaseline = "middle";
+      g.fillText(p % 5 + 1, x, y + 1);
+    }
+    // After a goal the ball lies in the net, not on the line.
+    const inNet = owner < 0 && Math.abs(a[21] - W / 2) < 150 && (a[20] <= 0 || a[20] >= L);
+    // When the ball is put down somewhere else, don't slide it there.
+    const placed = Math.hypot(b[20] - a[20], b[21] - a[21]) > 400;
+    const bx = X(placed ? a[20] : at(20)) + (inNet ? (a[20] <= 0 ? -15 : 15) : 0), by = Y(placed ? a[21] : at(21));
+    if (owner < 0 && !jump) {
+      const back = R.frames[Math.max(0, i - 2)];
+      if (Math.hypot(back[20] - a[20], back[21] - a[21]) < 500) {
+        g.lineCap = "round"; g.strokeStyle = "rgba(255,255,255,.35)"; g.lineWidth = 8;
+        g.beginPath(); g.moveTo(X(back[20]), Y(back[21])); g.lineTo(bx, by); g.stroke();
+      }
+    }
+    // In the air the ball looks bigger, its shadow drops away.
+    const up = Math.min(2.5, (a[23] || 0) / 100);  // metres above the floor
+    g.fillStyle = "rgba(0,0,0,.35)";
+    g.beginPath(); g.ellipse(bx + 2 + up * 5, by + 4 + up * 14, 9, 6, 0, 0, 7); g.fill();
+    g.fillStyle = "#fff"; g.strokeStyle = "#111"; g.lineWidth = 2;
+    g.beginPath(); g.arc(bx, by, 9 + up * 4, 0, 7); g.fill(); g.stroke();
+  }
+
+  function words(e) {
+    const who = R.names[team(e.p)] + ": " + ROLE[e.p % 5];
+    if (e.k === "shot") return who + " shoots!";
+    if (e.k === "save") return who + " makes the save!";
+    if (e.k === "goalkick") return "Off! Goal clearance to " + R.names[team(e.p)];
+    if (e.k === "kickin") return "Out. Kick-in to " + R.names[team(e.p)];
+    if (e.k === "corner") return "Corner to " + R.names[team(e.p)];
+    if (e.k === "foul") return "Foul by " + R.names[team(e.p)];
+    if (e.k === "freekick") return "Free kick to " + R.names[team(e.p)];
+    if (e.k === "indirect") return "Indirect free kick to " + R.names[team(e.p)];
+    if (e.k === "tenmetres") return "Sixth foul! Free shot for " + R.names[team(e.p)];
+    if (e.k === "penalty") return "PENALTY to " + R.names[team(e.p)];
+    if (e.k === "header") return who + " heads it";
+    if (e.k === "volley") return who + " hits it on the volley!";
+    if (e.k === "tackle") return who + " wins the ball";
+    return "";
+  }
+
+  function text() {
+    const past = R.events.filter(e => e.t <= tick);
+    const n = past.filter(e => e.k === "goal").length;
+    const s = n ? goals[n - 1].s : startScore;
+    $("score").textContent = s[0] + " - " + s[1];
+    const sec = Math.floor(tick / R.tps);
+    $("clock").textContent = Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0") +
+      (tick >= last ? " full time" : tick * 2 < R.ticks ? " 1st half" : " 2nd half");
+    if (tick >= last) {
+      $("say").textContent = s[0] === s[1] ? "Full time: it's a draw" : "Full time: " + R.names[s[0] > s[1] ? 0 : 1] + " win!";
+    } else if (n && tick - goals[n - 1].t < 90) {
+      const e = goals[n - 1], own = team(e.p) !== scoredBy[n - 1];
+      $("say").textContent = "GOAL for " + R.names[scoredBy[n - 1]] + "! " +
+        (own ? "Last touch: " : "Scored by ") + ROLE[e.p % 5] + (own ? " of " + R.names[team(e.p)] : "");
+    } else {
+      const e = past.filter(e => words(e) && tick - e.t < 40).pop();
+      $("say").textContent = e ? words(e) : "";
+    }
+    const c = (k, t) => past.filter(e => e.k === k && team(e.p) === t).length;
+    // Completed: a teammate controls the ball, and the last kick was meant as a pass.
+    const ok = t => past.filter((e, i) => e.k === "control" && i && past[i - 1].k === "pass" && e.p !== e.o && team(e.p) === t && team(e.o) === t).length;
+    const rows = [["Shots", c("shot", 0), c("shot", 1)], ["Saves", c("save", 0), c("save", 1)],
+      ["Tackles", c("tackle", 0), c("tackle", 1)],
+      ["Passes completed", ok(0) + "/" + c("pass", 0), ok(1) + "/" + c("pass", 1)]];
+    $("stats").innerHTML = rows.map(r => `<tr><td>${r[1]}</td><td>${r[0]}</td><td>${r[2]}</td></tr>`).join("");
+  }
+
+  // Draws a fifth of a second behind the chips, so movement stays smooth.
+  function watchLive() {
+    for (const id of ["play", "speed", "goal"]) $(id).hidden = true;
+    $("seek").disabled = true;
+    $("say").textContent = "Waiting for the chips to kick off";
+    const take = d => {
+      if (d.type === "start") {
+        R.frames.length = R.events.length = goals.length = scoredBy.length = 0;
+        document.querySelectorAll(".mark").forEach(m => m.remove());
+        startScore = d.score;
+        tick = 0;
+      } else if (d.type === "frame") {
+        const f = R.frames;
+        if (!f.length) tick = d.i * R.tpf;
+        while (f.length < d.i) f.push(f.length ? f[f.length - 1] : d.f);  // joined late, or a lost line
+        f[d.i] = d.f;
+      } else if (d.type === "event") {
+        R.events.push(d.e);
+        if (d.e.k === "goal") { goals.push(d.e); markGoal(d.e, goals.length - 1); }
+      }
+    };
+    if (window.LIVE === "chip") { askChip(take); return; }
+    const source = new EventSource("/live");
+    source.onmessage = msg => take(JSON.parse(msg.data));
+    source.onerror = () => { $("say").textContent = "Lost contact with the laptop program. Run: make live"; };
+  }
+  // Served by the C6 itself: ask four times a second for whatever is new.
+  async function askChip(take) {
+    const KINDS = ["pass", "shot", "control", "tackle", "save", "goal", "goalkick", "kickin", "corner", "foul", "freekick", "indirect", "tenmetres", "penalty", "header", "volley"];
+    let seed = 0, f = 0, e = 0, fails = 0;
+    for (;;) {
+      try {
+        const r = await fetch(`/live?seed=${seed}&f=${f}&e=${e}`, { signal: AbortSignal.timeout(3000) });
+        if (!r.ok) throw new Error(r.status);
+        const d = await r.json();
+        if (d.seed !== seed) { take({ type: "start", score: [0, 0] }); seed = d.seed; e = 0; }
+        d.frames.forEach((frame, i) => take({ type: "frame", i: d.first + i, f: frame }));
+        f = d.first + d.frames.length;
+        d.events.forEach(v => take({ type: "event", e: { t: v[0], k: KINDS[v[1]], p: v[2], o: v[3], s: [v[4], v[5]] } }));
+        e += d.events.length;
+        season(d);
+        fails = 0;
+      } catch (err) {
+        if (++fails > 4) $("clock").textContent = "Lost contact with the chip, trying again";
+      }
+      await new Promise(done => setTimeout(done, 250));
+    }
+  }
+  function season(d) {
+    const [a, b] = d.teams;
+    $("season").hidden = false;
+    const rows = [["Derby wins", a.won, b.won], ["Draws", a.drawn, b.drawn],
+      ["Practice matches", a.practice, b.practice],
+      ["Exams passed", a.passed + " of " + a.exams, b.passed + " of " + b.exams],
+      ["Now", a.resting ? "Resting" : "Training", b.resting ? "Resting" : "Training"]];
+    $("table").innerHTML = rows.map(r => `<tr><td>${r[1]}</td><td>${r[0]}</td><td>${r[2]}</td></tr>`).join("");
+    $("results").textContent = d.results.length ? "Latest results: " + d.results.map(r => r.join("-")).join(", ") : "";
+  }
+  function liveLoop(now) {
+    const dt = Math.max(0, Math.min(now - before, 100)) / 1000; before = now;
+    if (R.frames.length) {
+      const newest = (R.frames.length - 1) * R.tpf;
+      // Stay a little behind: the chip's page gets its news in small bursts.
+      const target = newest >= R.ticks ? R.ticks : newest - (window.LIVE === "chip" ? 12 : 4);
+      if (Math.abs(target - tick) > 40) tick = target;
+      tick = Math.min(newest, tick + dt * R.tps * (1 + (target - tick) * 0.05));
+      tick = Math.max(0, tick);
+      refresh();
+    } else pitch();
+    requestAnimationFrame(liveLoop);
+  }
+
+  function setPlaying(on) { playing = on; $("play").textContent = on ? "Pause" : "Play"; }
+  function refresh() { $("seek").value = tick; draw(); text(); }
+  function loop(now) {
+    const dt = Math.max(0, Math.min(now - before, 100)) / 1000; before = now;
+    if (playing) {
+      tick = Math.min(last, tick + dt * R.tps * speeds[si]);
+      if (tick >= last) setPlaying(false);
+      refresh();
+    }
+    requestAnimationFrame(loop);
+  }
+  $("play").onclick = () => {
+    if (tick >= last) { tick = 0; $("goal").textContent = "Next goal"; }
+    setPlaying(!playing);
+  };
+  $("speed").onclick = () => { si = (si + 1) % speeds.length; $("speed").textContent = "Speed " + speeds[si] + "x"; };
+  $("goal").onclick = () => {
+    const e = goals.find(e => e.t > tick + 81);
+    if (e) { tick = e.t - 80; setPlaying(true); refresh(); }
+    else $("goal").textContent = "No more goals";
+  };
+  $("seek").oninput = e => { tick = +e.target.value; $("goal").textContent = "Next goal"; refresh(); };
+  if (LIVE) { watchLive(); requestAnimationFrame(liveLoop); }
+  else { refresh(); requestAnimationFrame(loop); }
+}
+</script>
+</body>
+</html>

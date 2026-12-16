@@ -1,0 +1,6 @@
+466 weights per brain, 8 threads
+gen    0     1s | c3 wins 100% / 100%  goals 6.7-0.2 | c6 wins 100% /  98%  goals 4.6-0.2 | derby 49-51 saved
+gen   20   109s | c3 wins 100% / 100%  goals 6.7-0.3 | c6 wins 100% /  99%  goals 4.7-0.2 | derby 49-51 saved
+gen   40   218s | c3 wins 100% / 100%  goals 6.9-0.3 | c6 wins  99% / 100%  goals 4.5-0.2 | derby 48-52 saved
+gen   60   320s | c3 wins 100% / 100%  goals 7.0-0.2 | c6 wins 100% / 100%  goals 4.9-0.2 | derby 45-55 saved
+gen   80   423s | c3 wins 100% / 100%  goals 7.2-0.2 | c6 wins  99% /  98%  goals 5.1-0.2 | derby 41-59

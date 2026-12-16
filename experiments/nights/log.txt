@@ -1,0 +1,33 @@
+before C3 -0.087 48.3%  C6 +0.087 51.7%
+as now           C6 night 1: change -0.230 goals, -5.4 points, passed 4 of 68
+as now           C6 night 0: change -0.070 goals, -0.6 points, passed 9 of 68
+second exam      C6 night 0: change +0.000 goals, +0.0 points, passed 0 of 66
+big batch+second C6 night 0: change +0.000 goals, +0.0 points, passed 0 of 40
+as now           C3 night 1: change +0.114 goals, +2.9 points, passed 11 of 68
+as now           C3 night 0: change -0.460 goals, -10.2 points, passed 6 of 68
+big batch+second C3 night 0: change +0.000 goals, +0.0 points, passed 0 of 40
+second exam      C3 night 0: change +0.000 goals, +0.0 points, passed 0 of 62
+second exam      C6 night 1: change +0.000 goals, +0.0 points, passed 0 of 66
+big batch+second C6 night 1: change +0.000 goals, +0.0 points, passed 0 of 40
+as now           C6 night 2: change -0.147 goals, -3.3 points, passed 10 of 68
+second exam      C3 night 1: change +0.237 goals, +5.6 points, passed 1 of 62
+big batch+second C3 night 1: change +0.000 goals, +0.0 points, passed 0 of 39
+second exam      C6 night 2: change +0.000 goals, +0.0 points, passed 0 of 60
+as now           C3 night 2: change -0.089 goals, -2.5 points, passed 3 of 68
+second exam      C3 night 2: change +0.000 goals, +0.0 points, passed 0 of 62
+as now           C6 night 3: change -0.256 goals, -5.1 points, passed 8 of 68
+big batch+second C6 night 2: change +0.000 goals, +0.0 points, passed 0 of 39
+big batch+second C3 night 2: change +0.000 goals, +0.0 points, passed 0 of 37
+second exam      C6 night 3: change +0.000 goals, +0.0 points, passed 0 of 62
+as now           C3 night 3: change +0.184 goals, +4.1 points, passed 1 of 68
+second exam      C3 night 3: change +0.184 goals, +4.1 points, passed 1 of 67
+big batch+second C3 night 3: change +0.000 goals, +0.0 points, passed 0 of 37
+big batch+second C6 night 3: change +0.000 goals, +0.0 points, passed 0 of 40
+TOTAL as now           C3: -0.063 goals, passed 21 of 272
+TOTAL as now           C6: -0.176 goals, passed 31 of 272
+TOTAL second exam      C3: +0.105 goals, passed 2 of 253
+TOTAL second exam      C6: +0.000 goals, passed 0 of 254
+TOTAL big batch+second C3: +0.000 goals, passed 0 of 153
+TOTAL big batch+second C6: +0.000 goals, passed 0 of 159
+
+[exited with code 0]
