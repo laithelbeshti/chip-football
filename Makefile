@@ -13,7 +13,7 @@ realism:
 	@$(CXX) -std=c++17 -O2 -o build/stats tools/stats.cpp
 	@./build/stats
 
-.PHONY: realism night play play3d live live3d update flash firmware match train test sanitize esp-check clean
+.PHONY: school realism night play play3d live live3d update flash firmware match train test sanitize esp-check clean
 
 play: match
 	@xdg-open viewer/match.html
@@ -37,9 +37,20 @@ build/train: tools/train.cpp $(CORE)
 	@mkdir -p build brains
 	$(CXX) $(CXXFLAGS) -O3 -pthread -o $@ tools/train.cpp
 
-# Both teams forget everything and start again from random weights.
+# Start again from random weights, without a coach. REPLACES the teams in brains/.
 train: build/train
 	@./build/train $(GENERATIONS)
+
+# From zero, the way our teams really began: copy a coach first, then practise.
+# REPLACES the teams in brains/.
+build/copy: tools/copy.cpp $(CORE)
+	@mkdir -p build brains
+	$(CXX) $(CXXFLAGS) -O3 -o $@ tools/copy.cpp
+
+school: build/copy build/train
+	@./build/copy attacking brains/c3.weights
+	@./build/copy patient brains/c6.weights
+	@./build/train $(GENERATIONS) --resume
 
 # Simulate nights of on-chip learning, to choose its settings.
 night: tools/night.cpp core/learner.h $(CORE) $(wildcard brains/*.h)

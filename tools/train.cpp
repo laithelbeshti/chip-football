@@ -219,7 +219,8 @@ int main(int argc, char** argv) {
 
   printf("%d weights per brain, %u threads\n", N, std::thread::hardware_concurrency());
   int resting = -1;  // which team is the clear favourite, if any
-  double bestGap = 1;
+  double bestGap = 1, bestWeakest = 0;
+  bool anyStrong = false;
   auto begin = std::chrono::steady_clock::now();
   for (int g = 0; g <= generations; g++) {
     Brain now[2] = {toBrain(squad[0].w, squad[0].back), toBrain(squad[1].w, squad[1].back)};
@@ -249,10 +250,14 @@ int main(int argc, char** argv) {
         writeBrain(std::string("build/") + s.file + "-g" + std::to_string(g) + ".h", s.symbol, s.w, s.back, "Snapshot.");
       }
       // Save the newest strong pair that is close, or the closest pair so far.
+      // Until there is a strong pair: the best one so far, so a short run is never wasted.
       double gap = std::abs(derby - 0.5);
-      bool keep = g == 0 || (weakest > 0.85 && (gap < 0.08 || gap < bestGap));
+      bool strong = weakest > 0.85;
+      bool keep = g == 0 || (strong ? !anyStrong || gap < 0.08 || gap < bestGap : !anyStrong && weakest > bestWeakest);
       if (keep) {
-        if (g > 0) bestGap = gap;
+        if (strong && g > 0) bestGap = gap;
+        if (strong) anyStrong = true;
+        bestWeakest = weakest;
         for (Squad& s : squad) {
           writeBrain(std::string("brains/") + s.file + ".h", s.symbol, s.w, s.back, "Saved as an evenly matched pair.");
           state(s, true);

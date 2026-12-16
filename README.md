@@ -170,8 +170,10 @@ make play                # the same, seen from above
 make play TEAMS=baby     # C3 United with a random brain. Bring tissues.
 make test                # thousands of matches, checking the rules
 make realism             # compares the game with real football
-make train               # forget everything and start again (about 40 minutes)
+make school              # raise your own teams from zero (replaces these two)
 ```
+
+**Want to do all of it yourself?** The [step-by-step guide](docs/GUIDE.md) goes from an empty folder to two chips playing each other, with things to break along the way.
 
 ### On real chips
 
@@ -179,7 +181,7 @@ You need an ESP32-C3 and an ESP32-C6 board, and the Arduino IDE or `arduino-cli`
 
 ```sh
 echo '#define CF_WIFI_PASSWORD "pick-your-own"' > firmware/team/wifi_password.h
-make flash               # finds out which board is which. ERASES what they learned
+make flash               # finds out which board is which. ERASES everything on both boards
 make update              # new program, same brains
 make live3d              # watch the real match, checked against a replay
 ```
@@ -214,6 +216,7 @@ flowchart TD
 | `tools/` | Simulator, trainers, flashing, live view |
 | `kaggle/` | Training on graphics cards |
 | `lesson/` | An interactive lesson about all of this: `sh lesson/build.sh`, then open `build/lesson/index.html` |
+| `docs/` | The [guide](docs/GUIDE.md), and the pictures on this page |
 | `experiments/` | Two dozen ideas and what came of them |
 
 ## Trust nobody
