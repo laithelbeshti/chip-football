@@ -7,7 +7,7 @@
 // learner, which plays practice matches in the background (see core/learner.h).
 // Better brains are saved in flash and sent to the rival, who studies them.
 //
-// The C6 also makes a Wi-Fi network where anyone can watch the match live.
+// The C6 also shows the match live: on its own Wi-Fi network, and over Bluetooth.
 #pragma GCC optimize("O3")
 #include <Arduino.h>
 #include <Preferences.h>
@@ -19,6 +19,9 @@
 
 #include "core/learner.h"
 #include "page.h"
+#if CONFIG_IDF_TARGET_ESP32C6
+#include "bluetooth.h"
+#endif
 
 #if CONFIG_IDF_TARGET_ESP32C3
 #include "brains/c3.h"
@@ -212,10 +215,12 @@ static void startTurn() {
 }
 
 static void show();
+static void broadcast();
 
 // T = one moment of the match, for the viewer. Positions in cm.
 static void report() {
   show();
+  broadcast();
   char line[240];
   int n = snprintf(line, sizeof line, "T,%lu,%ld,%08lx,%ld,%ld", (unsigned long)seed, (long)match.tick,
                    (unsigned long)hashMatch(match), (long)match.score[0], (long)match.score[1]);
@@ -362,6 +367,33 @@ static void showEvent(const Event& e) {
                                {(uint8_t)match.score[0], (uint8_t)match.score[1]}};
   xSemaphoreGive(showLock);
 }
+
+#if CONFIG_IDF_TARGET_ESP32C6
+// One moment for Bluetooth watchers: the positions, and the last few events
+// every time, so a lost message loses no goal. Read by tools/bluetooth.py.
+static void broadcast() {
+  static struct __attribute__((packed)) {
+    uint32_t seed, hash;
+    uint16_t tick, firstEvent;
+    uint8_t score[2];
+    int16_t frame[FRAME_SIZE];
+    ShownEvent events[10];
+  } m;
+  static_assert(sizeof(ShownEvent) == 8 && sizeof m == 144, "tools/bluetooth.py expects this size");
+  if (!air::watchers || state == LOBBY) return;
+  m.seed = seed, m.hash = hashMatch(match), m.tick = match.tick;
+  m.score[0] = match.score[0], m.score[1] = match.score[1];
+  xSemaphoreTake(showLock, portMAX_DELAY);
+  int n = min(shownCount, 10);
+  m.firstEvent = shownCount - n;
+  memcpy(m.frame, frames[turn % FRAMES], sizeof m.frame);
+  memcpy(m.events, shownEvents + shownCount - n, n * sizeof(ShownEvent));
+  xSemaphoreGive(showLock);
+  air::send(&m, sizeof m - (10 - n) * sizeof(ShownEvent));
+}
+#else
+static void broadcast() {}
+#endif
 
 static bool agree(uint32_t t) {
   const uint32_t *a = myHash.get(t), *b = theirHash.get(t);
@@ -570,7 +602,7 @@ void setup() {
   showLock = xSemaphoreCreateMutex();
   WiFi.persistent(false);
   WiFi.mode(HOST ? WIFI_AP_STA : WIFI_STA);
-  WiFi.setSleep(false);
+  WiFi.setSleep(HOST ? WIFI_PS_MIN_MODEM : WIFI_PS_NONE);  // Wi-Fi must leave Bluetooth some radio time
   if (HOST) WiFi.softAP(WIFI_NAME, WIFI_PASSWORD, CHANNEL);
   else esp_wifi_set_channel(CHANNEL, WIFI_SECOND_CHAN_NONE);
   esp_now_peer_info_t peer = {};
@@ -581,6 +613,9 @@ void setup() {
     delay(1000);
     ESP.restart();
   }
+#if CONFIG_IDF_TARGET_ESP32C6
+  air::begin();
+#endif
   enterLobby("looking for the other team");
 
   LearnerSettings s;
@@ -616,6 +651,8 @@ void loop() {
     if ((int32_t)(now - nextTurnAt) >= 0) playTurn();
     if (state == PLAYING && millis() - lastHeard > LOST_MS) enterLobby("lost the other team");
   }
+  static uint32_t againAt;  // the final whistle, again, in case it got lost
+  if (state == FULL_TIME && now - againAt > 1000) againAt = now, broadcast();
   if (state == FULL_TIME && now - fullTimeAt > FULL_TIME_MS) enterLobby("looking for the other team");
   if (millis() - lastSend >= (state == PLAYING ? RESEND_MS : 100)) send();
   light();

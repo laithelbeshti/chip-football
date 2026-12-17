@@ -4,6 +4,8 @@
 Listens to both boards over USB, checks that they agree, replays every finished
 match on the laptop to confirm the result, and adds it to results.csv.
 It only listens: the chips play by radio and do not need the laptop.
+
+No boards on USB? Then it listens over Bluetooth, so they can be anywhere near.
 """
 import csv
 import glob
@@ -18,6 +20,7 @@ import time
 
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
+import bluetooth
 import pack3d
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -117,6 +120,8 @@ def handle(port, line):
             print(f"  GOAL  {a} - {b}", flush=True)
     elif kind == "R" and len(f) == 4:
         finish(int(f[0]), port, f[1], (int(f[2]), int(f[3])))
+    elif kind == "F" and len(f) == 2:  # over Bluetooth: the score, without the proof
+        print(f"FULL TIME  {NAMES[0]} {f[0]} - {f[1]} {NAMES[1]}", flush=True)
     elif kind == "B" and len(f) == 3:
         seed, team = int(f[0]), int(f[1])
         brains[seed, team] = f[2]
@@ -207,12 +212,22 @@ class Web(BaseHTTPRequestHandler):
 
 def main():
     ports.extend(sorted(glob.glob("/dev/ttyUSB*") + glob.glob("/dev/ttyACM*")))
-    if len(ports) != 2:
-        sys.exit(f"Expected two boards on USB, found {len(ports)}: {ports}")
+    air = "--bluetooth" in sys.argv or len(ports) != 2
+    if air:
+        try:
+            import gi  # noqa: F401
+        except ImportError:
+            sys.exit("To watch over Bluetooth, install python3-gobject (Fedora) or python3-gi (Ubuntu).\n"
+                     "Or plug in both boards to watch over USB.")
+        ports[:] = ["Bluetooth"]
     server = ThreadingHTTPServer(("127.0.0.1", PORT), Web)
     server.daemon_threads = True
-    for p in ports:
-        threading.Thread(target=listen, args=(p,), daemon=True).start()
+    if air:
+        say = lambda text: print("  " + text, flush=True)
+        threading.Thread(target=bluetooth.listen, args=(handle, say), daemon=True).start()
+    else:
+        for p in ports:
+            threading.Thread(target=listen, args=(p,), daemon=True).start()
     url = f"http://localhost:{PORT}" + ("/3d" if "--3d" in sys.argv else "")
     print(f"Live match: {url}  (Ctrl+C to stop watching)", flush=True)
     if "--no-browser" not in sys.argv:
@@ -220,8 +235,10 @@ def main():
     try:
         server.serve_forever()
     except KeyboardInterrupt:
+        bluetooth.stop()
         total = checked["agree"] + checked["differ"]
-        print(f"\nCompared {total} moments of play: the chips differed in {checked['differ']}.")
+        if total:
+            print(f"\nCompared {total} moments of play: the chips differed in {checked['differ']}.")
 
 
 if __name__ == "__main__":

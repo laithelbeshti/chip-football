@@ -88,7 +88,7 @@ firmware/team/page.h: viewer/index.html tools/page.py
 
 firmware: firmware/team/page.h
 	$(BUILD_CHIP) --fqbn esp32:esp32:esp32c3 --output-dir build/c3
-	$(BUILD_CHIP) --fqbn esp32:esp32:esp32c6 --output-dir build/c6
+	$(BUILD_CHIP) --fqbn esp32:esp32:esp32c6:PartitionScheme=min_spiffs --output-dir build/c6
 
 # New program, same brains: keeps everything the chips have learned.
 update: firmware

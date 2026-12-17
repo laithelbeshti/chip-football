@@ -114,7 +114,9 @@ make flash               # ERASES both boards and installs the teams
 make live3d              # watch the real match
 ```
 
-They find each other by themselves and start playing. Now move them to any USB charger. To watch from your phone, join the Wi-Fi `ChipFootball` and open `http://192.168.4.1`.
+They find each other by themselves and start playing. Now move them to any USB charger and run `make live3d` again. Without a cable it listens over Bluetooth, and your Wi-Fi stays as it is. (If it asks for it: `sudo dnf install python3-gobject`, or `sudo apt install python3-gi`.)
+
+To watch from your phone, join the Wi-Fi `ChipFootball` and open `http://192.168.4.1`.
 
 They keep learning as long as they have power. `make update` changes the program and keeps what they learned. `make flash` makes them forget it.
 
@@ -123,6 +125,7 @@ They keep learning as long as they have power. `make update` changes the program
 | "Something is using the boards" | Close `make live` with Ctrl+C |
 | "Did not find both boards" | Another cable. Many only charge. Then check the `dialout` step |
 | A board can't be flashed | Hold BOOT, press RESET, let go of BOOT, try again |
+| It keeps "looking for the boards" | Is Bluetooth on? Move closer: walls weaken it |
 | They never start | Both need the same version: run `make flash` with both plugged in |
 | You changed the rules | Change `RULES` in `chip.cpp` too. It stops old brains from playing by new laws |
 

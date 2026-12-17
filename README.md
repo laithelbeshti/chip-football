@@ -184,10 +184,10 @@ You need an ESP32-C3 and an ESP32-C6 board, and the Arduino IDE or `arduino-cli`
 echo '#define CF_WIFI_PASSWORD "pick-your-own"' > firmware/team/wifi_password.h
 make flash               # finds out which board is which. ERASES everything on both boards
 make update              # new program, same brains
-make live3d              # watch the real match, checked against a replay
+make live3d              # watch the real match in 3D, by cable or over Bluetooth
 ```
 
-After that they only need power. Join the Wi-Fi network `ChipFootball` and open `http://192.168.4.1` to watch on your phone.
+After that they only need power. Put them on a wall charger and `make live3d` finds them over Bluetooth: no cable, no Wi-Fi, no pairing. It needs a Linux laptop with Bluetooth and `python3-gobject`. For your phone, join the Wi-Fi network `ChipFootball` and open `http://192.168.4.1` to watch in 2D.
 
 ## Map of the stadium
 

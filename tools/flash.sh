@@ -17,9 +17,11 @@ for port in /dev/ttyUSB* /dev/ttyACM*; do
     *) echo "$port: not one of our chips, skipped"; continue ;;
   esac
   echo "$port is the $chip: flashing"
-  if [ "$1" = update ]; then set -- update 0x10000 "build/$chip/team.ino.bin"; else set -- all 0 "build/$chip/team.ino.merged.bin"; fi
-  "$esptool" --chip "esp32$chip" --port "$port" --baud 230400 write-flash "$2" "$3" \
+  if [ "$1" = update ]; then set -- update 0x8000 "build/$chip/team.ino.partitions.bin" 0x10000 "build/$chip/team.ino.bin"; else set -- all 0 "build/$chip/team.ino.merged.bin"; fi
+  mode=$1; shift
+  "$esptool" --chip "esp32$chip" --port "$port" --baud 230400 write-flash "$@" \
     > "build/flash-$chip.log" 2>&1 || { tail -5 "build/flash-$chip.log"; exit 1; }
+  set -- "$mode"
   eval "done_$chip=1"
 done
 [ "$done_c3" ] && [ "$done_c6" ] || { echo "Did not find both boards"; exit 1; }
