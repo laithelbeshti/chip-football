@@ -1,5 +1,5 @@
 // Films a match in the 3D viewer, frame by frame, in a hidden browser. Needs chromium and ffmpeg.
-//   SEED=127 make play3d, then: node docs/film.mjs <from tick> <to tick> <camera 0-2> <out.gif>
+//   SEED=1236 make play3d, then: node docs/film.mjs <from tick> <to tick> <camera 0-2> <out.gif>
 import { spawn, execSync } from 'node:child_process'; import fs from 'node:fs'; import os from 'node:os';
 const [from, to, cam, out] = process.argv.slice(2), FPS = 12, W = 960, H = 540, dir = fs.mkdtempSync(os.tmpdir() + '/film-');
 const page = 'file://' + new URL('../viewer/match3d.html', import.meta.url).pathname, sleep = t => new Promise(r => setTimeout(r, t));

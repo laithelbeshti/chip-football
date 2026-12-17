@@ -1,7 +1,7 @@
 // Draws the README pictures from real data: one goal, replayed by the checked JavaScript engine.
 //   node docs/make.js        (goal.svg and brain.svg)
 const fs = require('fs'), { CF, B } = require('../lesson/check.js');
-const SEED = 127, GOAL = 3275, FROM = GOAL - 200, HOLD = 3.2, A = '#ff8a1f', C = '#3aa5f0';
+const SEED = 1236, GOAL = 4469, FROM = GOAL - 200, HOLD = 3.2, A = '#ff8a1f', C = '#3aa5f0';
 const KIND = ['passes', 'shoots', 'has it', 'wins the ball', 'saves', 'GOAL', '', '', '', 'fouls', '', '', '', '', 'HEADS IT', 'VOLLEYS IT'];
 const ROLE = ['keeper', 'defender', 'left winger', 'right winger', 'striker'];
 const g = new CF.Game(SEED, B.c3, B.c6), m = g.m, rows = [], says = [], hashes = [];
@@ -22,7 +22,7 @@ const move = pts => `<animateTransform attributeName="transform" type="translate
 const during = (a, b) => `<animate attributeName="opacity" dur="${DUR}s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;${a > 0 ? frac(a) + ';' : ''}${b < DUR ? frac(b) + ';' : ''}1" values="${a > 0 ? '0;1' : '1'};${b < DUR ? '0;0' : '1'}"/>`;
 const line = pts => pts.map((p, i) => (i ? 'L' : 'M') + P(...p).slice(0, 2).map(n)).join('');
 const arc = (cx, r, a, b) => line(Array.from({ length: 29 }, (_, i) => { const t = a + (b - a) * i / 28; return [cx + Math.cos(t) * r, 10000 + Math.sin(t) * r]; }));
-let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" font-family="'Barlow Condensed','Arial Narrow','Roboto Condensed',Impact,sans-serif" font-weight="800"><title>A real goal by C3 United from match ${SEED}: a header back, two passes and a shot, animated from the match data</title><rect width="${W}" height="${H}" rx="18" fill="#0c3a1c"/><clipPath id="c"><rect width="${W}" height="${H}" rx="18"/></clipPath><g clip-path="url(#c)">`;
+let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" font-family="'Barlow Condensed','Arial Narrow','Roboto Condensed',Impact,sans-serif" font-weight="800"><title>A real goal by C3 United from match ${SEED}: all five players pass, then a shot, animated from the match data</title><rect width="${W}" height="${H}" rx="18" fill="#0c3a1c"/><clipPath id="c"><rect width="${W}" height="${H}" rx="18"/></clipPath><g clip-path="url(#c)">`;
 let r = 7; const rnd = () => (r = r * 16807 % 2147483647) / 2147483647;
 s += `<rect width="${W}" height="262" fill="#06170c"/>`;
 for (let k = 0; k < 6; k++) { let people = ''; for (let x = (k % 2) * 12; x < W; x += 25) { if (rnd() < .08) continue; const l = rnd() < .5 ? (x < W / 2 ? '#c9701f' : '#2f7fb8') : rnd() < .5 ? '#3d5a47' : '#b9c6b6', y = 86 + k * 27; people += `<path d="M${n(x)} ${y + 16}h17v13h-17z" fill="${l}"/><circle cx="${n(x + 8.5)}" cy="${y + 9}" r="6.4" fill="#c79a77"/>`; }

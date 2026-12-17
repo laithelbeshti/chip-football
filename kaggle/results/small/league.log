@@ -1,0 +1,245 @@
+12 neurons, 492 weights, 768 copies x 16 matches per team and generation
+batch 4096 block 32: 1522 halves/s
+batch 4096 block 128: 1551 halves/s
+batch 8192 block 32: 1977 halves/s
+batch 8192 block 128: 1803 halves/s
+batch 16384 block 32: 1686 halves/s
+batch 16384 block 128: 1619 halves/s
+gen 0, 0.00 h
+  new C3 v new C6    won 35.2% lost 43.8% goals 1.95-2.16 diff -0.203 +-0.041 shots 8.2 passes 32
+  new C3 v today C6  won 35.2% lost 43.8% goals 1.95-2.16 diff -0.203 +-0.041 shots 8.2 passes 32
+  new C3 v today C3  won 41.1% lost 41.1% goals 3.69-3.69 diff +0.000 +-0.051 shots 12.8 passes 36
+  new C6 v today C3  won 43.8% lost 35.2% goals 2.16-1.95 diff +0.203 +-0.041 shots 9.0 passes 43
+  new C6 v today C6  won 35.9% lost 35.9% goals 1.10-1.10 diff +0.000 +-0.030 shots 4.8 passes 37
+  new C6 v coach     won 97.2% lost  0.3% goals 4.20-0.28 diff +3.919 +-0.042 shots 17.4 passes 36
+gen 179, 0.34 h
+  new C3 v new C6    won 28.5% lost 51.6% goals 2.10-2.68 diff -0.577 +-0.043 shots 8.2 passes 24
+  new C3 v today C6  won 47.3% lost 33.5% goals 2.38-2.02 diff +0.355 +-0.044 shots 8.9 passes 29
+  new C3 v today C3  won 50.2% lost 32.9% goals 3.74-3.23 diff +0.510 +-0.052 shots 13.5 passes 34
+  new C6 v today C3  won 63.6% lost 19.0% goals 2.81-1.71 diff +1.102 +-0.042 shots 9.0 passes 48
+  new C6 v today C6  won 51.8% lost 20.8% goals 1.32-0.75 diff +0.568 +-0.030 shots 4.1 passes 48
+  new C6 v coach     won 97.2% lost  0.6% goals 4.41-0.28 diff +4.128 +-0.044 shots 16.0 passes 36
+gen 359, 0.67 h
+  new C3 v new C6    won 27.3% lost 54.6% goals 2.27-2.97 diff -0.705 +-0.043 shots 8.3 passes 24
+  new C3 v today C6  won 53.6% lost 27.7% goals 2.52-1.89 diff +0.631 +-0.043 shots 9.2 passes 29
+  new C3 v today C3  won 54.7% lost 30.7% goals 3.83-3.06 diff +0.769 +-0.054 shots 12.7 passes 40
+  new C6 v today C3  won 74.4% lost 12.8% goals 3.44-1.68 diff +1.760 +-0.044 shots 8.4 passes 52
+  new C6 v today C6  won 65.1% lost 14.3% goals 1.95-0.87 diff +1.075 +-0.033 shots 4.3 passes 51
+  new C6 v coach     won 97.7% lost  0.5% goals 4.27-0.27 diff +3.993 +-0.043 shots 14.4 passes 39
+gen 539, 1.00 h
+  new C3 v new C6    won 17.4% lost 66.8% goals 2.31-3.65 diff -1.342 +-0.044 shots 8.6 passes 21
+  new C3 v today C6  won 57.0% lost 24.7% goals 2.69-1.85 diff +0.837 +-0.044 shots 9.4 passes 30
+  new C3 v today C3  won 58.2% lost 25.7% goals 4.11-3.12 diff +0.994 +-0.051 shots 12.7 passes 41
+  new C6 v today C3  won 81.6% lost  7.5% goals 4.04-1.69 diff +2.348 +-0.044 shots 7.9 passes 58
+  new C6 v today C6  won 73.4% lost 10.1% goals 2.34-0.91 diff +1.430 +-0.034 shots 4.0 passes 55
+  new C6 v coach     won 97.4% lost  0.9% goals 4.33-0.29 diff +4.037 +-0.045 shots 14.1 passes 42
+gen 720, 1.34 h
+  new C3 v new C6    won 15.9% lost 67.6% goals 2.39-3.77 diff -1.380 +-0.043 shots 9.0 passes 18
+  new C3 v today C6  won 58.5% lost 23.2% goals 2.72-1.79 diff +0.936 +-0.043 shots 10.0 passes 28
+  new C3 v today C3  won 52.0% lost 30.9% goals 4.11-3.43 diff +0.678 +-0.053 shots 13.0 passes 37
+  new C6 v today C3  won 83.5% lost  7.0% goals 3.96-1.62 diff +2.340 +-0.043 shots 7.0 passes 55
+  new C6 v today C6  won 67.5% lost 12.9% goals 1.91-0.80 diff +1.118 +-0.032 shots 3.1 passes 51
+  new C6 v coach     won 96.9% lost  0.5% goals 4.19-0.27 diff +3.926 +-0.043 shots 13.7 passes 40
+gen 902, 1.67 h
+  new C3 v new C6    won 15.0% lost 70.0% goals 2.47-3.97 diff -1.494 +-0.043 shots 9.4 passes 17
+  new C3 v today C6  won 60.1% lost 21.6% goals 2.86-1.82 diff +1.035 +-0.044 shots 10.3 passes 28
+  new C3 v today C3  won 57.3% lost 27.5% goals 4.44-3.54 diff +0.894 +-0.053 shots 12.8 passes 34
+  new C6 v today C3  won 85.6% lost  6.0% goals 4.18-1.65 diff +2.533 +-0.043 shots 7.5 passes 53
+  new C6 v today C6  won 68.6% lost 12.2% goals 1.93-0.76 diff +1.165 +-0.032 shots 3.2 passes 52
+  new C6 v coach     won 97.3% lost  0.3% goals 4.14-0.26 diff +3.885 +-0.042 shots 14.2 passes 36
+gen 1083, 2.00 h
+  new C3 v new C6    won 18.7% lost 67.6% goals 2.45-3.83 diff -1.383 +-0.045 shots 9.4 passes 18
+  new C3 v today C6  won 62.5% lost 20.8% goals 2.88-1.77 diff +1.108 +-0.044 shots 10.1 passes 28
+  new C3 v today C3  won 57.2% lost 26.7% goals 4.32-3.36 diff +0.959 +-0.054 shots 12.6 passes 37
+  new C6 v today C3  won 85.7% lost  6.5% goals 4.26-1.67 diff +2.593 +-0.043 shots 7.3 passes 59
+  new C6 v today C6  won 71.0% lost 11.6% goals 2.12-0.81 diff +1.314 +-0.033 shots 3.3 passes 56
+  new C6 v coach     won 97.5% lost  0.3% goals 4.50-0.27 diff +4.227 +-0.046 shots 15.6 passes 38
+gen 1264, 2.34 h
+  new C3 v new C6    won 15.6% lost 71.1% goals 2.45-4.14 diff -1.691 +-0.047 shots 9.2 passes 18
+  new C3 v today C6  won 61.6% lost 21.6% goals 2.82-1.79 diff +1.027 +-0.044 shots 9.8 passes 28
+  new C3 v today C3  won 61.0% lost 24.0% goals 4.38-3.25 diff +1.127 +-0.053 shots 12.7 passes 37
+  new C6 v today C3  won 86.0% lost  5.1% goals 4.28-1.67 diff +2.614 +-0.042 shots 7.3 passes 56
+  new C6 v today C6  won 68.6% lost 11.5% goals 1.98-0.77 diff +1.204 +-0.032 shots 3.0 passes 55
+  new C6 v coach     won 97.5% lost  0.5% goals 4.49-0.26 diff +4.229 +-0.045 shots 15.0 passes 39
+gen 1445, 2.67 h
+  new C3 v new C6    won 28.0% lost 50.2% goals 3.73-4.25 diff -0.521 +-0.039 shots 7.9 passes 23
+  new C3 v today C6  won 71.0% lost 13.2% goals 3.29-1.79 diff +1.500 +-0.040 shots 9.1 passes 30
+  new C3 v today C3  won 65.3% lost 21.3% goals 4.38-3.03 diff +1.353 +-0.050 shots 11.9 passes 37
+  new C6 v today C3  won 89.8% lost  4.4% goals 4.56-1.63 diff +2.931 +-0.043 shots 7.3 passes 57
+  new C6 v today C6  won 67.6% lost 10.9% goals 1.79-0.68 diff +1.105 +-0.030 shots 2.6 passes 56
+  new C6 v coach     won 97.7% lost  0.7% goals 4.22-0.25 diff +3.970 +-0.042 shots 13.8 passes 41
+gen 1626, 3.00 h
+  new C3 v new C6    won 30.9% lost 46.7% goals 4.16-4.53 diff -0.375 +-0.039 shots 7.8 passes 23
+  new C3 v today C6  won 76.9% lost  9.0% goals 3.63-1.80 diff +1.830 +-0.039 shots 9.2 passes 30
+  new C3 v today C3  won 63.6% lost 21.5% goals 4.34-3.09 diff +1.255 +-0.051 shots 12.1 passes 38
+  new C6 v today C3  won 90.3% lost  3.0% goals 4.44-1.56 diff +2.881 +-0.041 shots 7.4 passes 57
+  new C6 v today C6  won 59.4% lost 15.5% goals 1.46-0.62 diff +0.837 +-0.029 shots 2.3 passes 55
+  new C6 v coach     won 97.8% lost  0.4% goals 4.26-0.27 diff +3.988 +-0.041 shots 14.5 passes 37
+gen 1808, 3.34 h
+  new C3 v new C6    won 33.7% lost 41.9% goals 3.96-4.14 diff -0.175 +-0.036 shots 7.7 passes 22
+  new C3 v today C6  won 74.2% lost 11.6% goals 3.54-1.85 diff +1.694 +-0.040 shots 9.1 passes 30
+  new C3 v today C3  won 66.7% lost 18.9% goals 4.56-3.10 diff +1.463 +-0.050 shots 12.0 passes 39
+  new C6 v today C3  won 85.8% lost  6.1% goals 4.06-1.57 diff +2.491 +-0.042 shots 7.2 passes 60
+  new C6 v today C6  won 63.3% lost 12.4% goals 1.57-0.64 diff +0.934 +-0.028 shots 2.4 passes 61
+  new C6 v coach     won 97.9% lost  0.3% goals 4.57-0.25 diff +4.312 +-0.043 shots 14.9 passes 40
+gen 1990, 3.67 h
+  new C3 v new C6    won 42.5% lost 32.0% goals 3.62-3.41 diff +0.203 +-0.034 shots 7.1 passes 19
+  new C3 v today C6  won 79.5% lost  7.1% goals 3.69-1.79 diff +1.892 +-0.038 shots 9.3 passes 29
+  new C3 v today C3  won 62.0% lost 23.4% goals 4.37-3.14 diff +1.232 +-0.050 shots 12.1 passes 39
+  new C6 v today C3  won 75.4% lost 10.5% goals 2.93-1.31 diff +1.624 +-0.038 shots 5.6 passes 59
+  new C6 v today C6  won 31.0% lost 24.3% goals 0.56-0.47 diff +0.090 +-0.021 shots 0.9 passes 60
+  new C6 v coach     won 97.3% lost  0.6% goals 4.30-0.24 diff +4.057 +-0.044 shots 15.1 passes 39
+gen 2173, 4.00 h
+  new C3 v new C6    won 48.1% lost 27.5% goals 3.90-3.50 diff +0.395 +-0.034 shots 7.2 passes 21
+  new C3 v today C6  won 78.2% lost  8.0% goals 3.72-1.84 diff +1.883 +-0.038 shots 9.2 passes 29
+  new C3 v today C3  won 63.6% lost 22.3% goals 4.40-3.12 diff +1.277 +-0.052 shots 12.1 passes 38
+  new C6 v today C3  won 83.6% lost  6.0% goals 3.72-1.46 diff +2.263 +-0.040 shots 6.5 passes 64
+  new C6 v today C6  won 50.7% lost 17.7% goals 1.08-0.55 diff +0.527 +-0.026 shots 1.7 passes 64
+  new C6 v coach     won 98.2% lost  0.1% goals 4.44-0.25 diff +4.187 +-0.043 shots 15.1 passes 41
+gen 2356, 4.34 h
+  new C3 v new C6    won 42.0% lost 33.1% goals 3.45-3.30 diff +0.152 +-0.036 shots 7.0 passes 20
+  new C3 v today C6  won 77.9% lost  8.7% goals 3.76-1.91 diff +1.850 +-0.039 shots 9.2 passes 28
+  new C3 v today C3  won 58.5% lost 26.0% goals 4.35-3.30 diff +1.052 +-0.052 shots 12.0 passes 38
+  new C6 v today C3  won 76.6% lost 10.3% goals 3.14-1.38 diff +1.765 +-0.040 shots 5.5 passes 58
+  new C6 v today C6  won 23.1% lost 25.0% goals 0.40-0.42 diff -0.016 +-0.019 shots 0.7 passes 58
+  new C6 v coach     won 97.9% lost  0.2% goals 4.38-0.28 diff +4.104 +-0.044 shots 14.5 passes 40
+gen 2538, 4.67 h
+  new C3 v new C6    won 57.3% lost 21.2% goals 3.56-2.83 diff +0.731 +-0.036 shots 7.4 passes 20
+  new C3 v today C6  won 80.2% lost  7.8% goals 3.72-1.81 diff +1.911 +-0.038 shots 9.0 passes 28
+  new C3 v today C3  won 57.6% lost 27.4% goals 4.26-3.29 diff +0.965 +-0.054 shots 11.7 passes 37
+  new C6 v today C3  won 69.0% lost 14.7% goals 2.91-1.47 diff +1.444 +-0.041 shots 6.0 passes 55
+  new C6 v today C6  won 28.1% lost 24.0% goals 0.48-0.44 diff +0.041 +-0.020 shots 0.9 passes 54
+  new C6 v coach     won 97.7% lost  0.2% goals 4.37-0.29 diff +4.077 +-0.043 shots 14.0 passes 39
+gen 2722, 5.00 h
+  new C3 v new C6    won 49.6% lost 27.0% goals 3.37-2.91 diff +0.460 +-0.035 shots 7.6 passes 20
+  new C3 v today C6  won 80.1% lost  7.9% goals 3.76-1.84 diff +1.923 +-0.038 shots 9.3 passes 29
+  new C3 v today C3  won 61.1% lost 24.2% goals 4.42-3.25 diff +1.172 +-0.054 shots 11.9 passes 38
+  new C6 v today C3  won 61.5% lost 18.1% goals 2.47-1.39 diff +1.078 +-0.039 shots 4.9 passes 54
+  new C6 v today C6  won 21.9% lost 31.9% goals 0.41-0.55 diff -0.136 +-0.021 shots 0.7 passes 50
+  new C6 v coach     won 97.8% lost  0.2% goals 4.48-0.30 diff +4.177 +-0.043 shots 14.1 passes 40
+gen 2906, 5.34 h
+  new C3 v new C6    won 52.9% lost 24.0% goals 3.37-2.79 diff +0.583 +-0.035 shots 7.1 passes 19
+  new C3 v today C6  won 80.7% lost  6.4% goals 3.83-1.90 diff +1.921 +-0.037 shots 9.0 passes 28
+  new C3 v today C3  won 60.6% lost 24.5% goals 4.36-3.24 diff +1.117 +-0.053 shots 11.5 passes 37
+  new C6 v today C3  won 67.8% lost 16.0% goals 2.74-1.38 diff +1.357 +-0.041 shots 5.6 passes 57
+  new C6 v today C6  won 19.1% lost 30.3% goals 0.33-0.47 diff -0.140 +-0.019 shots 0.6 passes 55
+  new C6 v coach     won 98.5% lost  0.1% goals 4.61-0.30 diff +4.308 +-0.043 shots 14.9 passes 42
+gen 3091, 5.67 h
+  new C3 v new C6    won 50.2% lost 23.6% goals 3.39-2.86 diff +0.534 +-0.034 shots 7.1 passes 19
+  new C3 v today C6  won 80.2% lost  8.0% goals 3.77-1.87 diff +1.899 +-0.037 shots 9.3 passes 28
+  new C3 v today C3  won 64.4% lost 21.3% goals 4.52-3.17 diff +1.349 +-0.052 shots 12.0 passes 38
+  new C6 v today C3  won 65.9% lost 17.1% goals 2.51-1.26 diff +1.248 +-0.040 shots 5.2 passes 59
+  new C6 v today C6  won 18.6% lost 22.2% goals 0.29-0.34 diff -0.047 +-0.017 shots 0.6 passes 61
+  new C6 v coach     won 97.9% lost  0.4% goals 4.29-0.29 diff +3.999 +-0.041 shots 13.9 passes 44
+gen 3276, 6.00 h
+  new C3 v new C6    won 55.3% lost 21.7% goals 2.90-2.21 diff +0.694 +-0.034 shots 6.6 passes 18
+  new C3 v today C6  won 83.3% lost  6.1% goals 3.86-1.80 diff +2.064 +-0.037 shots 9.3 passes 29
+  new C3 v today C3  won 68.7% lost 18.5% goals 4.71-3.13 diff +1.573 +-0.052 shots 12.0 passes 38
+  new C6 v today C3  won 59.6% lost 19.1% goals 2.16-1.21 diff +0.952 +-0.038 shots 4.6 passes 58
+  new C6 v today C6  won 10.4% lost 24.5% goals 0.17-0.32 diff -0.155 +-0.014 shots 0.4 passes 60
+  new C6 v coach     won 98.6% lost  0.2% goals 4.57-0.28 diff +4.287 +-0.041 shots 14.8 passes 42
+gen 3462, 6.34 h
+  new C3 v new C6    won 51.6% lost 25.6% goals 3.14-2.63 diff +0.507 +-0.036 shots 6.9 passes 18
+  new C3 v today C6  won 79.6% lost  8.2% goals 3.79-1.88 diff +1.908 +-0.038 shots 9.1 passes 28
+  new C3 v today C3  won 65.2% lost 19.8% goals 4.68-3.29 diff +1.392 +-0.050 shots 11.8 passes 36
+  new C6 v today C3  won 58.7% lost 20.6% goals 2.10-1.26 diff +0.848 +-0.037 shots 4.8 passes 57
+  new C6 v today C6  won 12.5% lost 24.8% goals 0.19-0.33 diff -0.133 +-0.015 shots 0.4 passes 57
+  new C6 v coach     won 97.9% lost  0.4% goals 4.49-0.28 diff +4.211 +-0.043 shots 15.6 passes 42
+gen 3648, 6.67 h
+  new C3 v new C6    won 49.6% lost 25.7% goals 2.87-2.38 diff +0.487 +-0.034 shots 6.8 passes 18
+  new C3 v today C6  won 79.8% lost  7.8% goals 3.78-1.91 diff +1.875 +-0.037 shots 9.2 passes 27
+  new C3 v today C3  won 62.4% lost 23.2% goals 4.49-3.23 diff +1.258 +-0.052 shots 11.8 passes 37
+  new C6 v today C3  won 61.4% lost 18.8% goals 2.24-1.26 diff +0.981 +-0.037 shots 5.1 passes 57
+  new C6 v today C6  won 10.4% lost 30.2% goals 0.18-0.41 diff -0.236 +-0.016 shots 0.5 passes 57
+  new C6 v coach     won 98.2% lost  0.3% goals 4.48-0.27 diff +4.202 +-0.042 shots 14.1 passes 43
+gen 3834, 7.00 h
+  new C3 v new C6    won 52.3% lost 26.0% goals 3.14-2.59 diff +0.553 +-0.036 shots 7.2 passes 19
+  new C3 v today C6  won 81.7% lost  6.3% goals 3.87-1.86 diff +2.008 +-0.037 shots 9.5 passes 28
+  new C3 v today C3  won 66.1% lost 19.3% goals 4.65-3.16 diff +1.492 +-0.052 shots 11.9 passes 37
+  new C6 v today C3  won 63.0% lost 18.7% goals 2.37-1.31 diff +1.063 +-0.038 shots 5.7 passes 57
+  new C6 v today C6  won 12.2% lost 29.9% goals 0.21-0.42 diff -0.218 +-0.017 shots 0.5 passes 55
+  new C6 v coach     won 98.4% lost  0.1% goals 4.65-0.29 diff +4.362 +-0.042 shots 14.9 passes 42
+gen 4020, 7.34 h
+  new C3 v new C6    won 51.7% lost 25.5% goals 3.14-2.59 diff +0.543 +-0.035 shots 6.7 passes 19
+  new C3 v today C6  won 82.3% lost  7.0% goals 3.96-1.96 diff +2.000 +-0.037 shots 9.2 passes 28
+  new C3 v today C3  won 64.6% lost 21.0% goals 4.62-3.26 diff +1.361 +-0.052 shots 11.6 passes 37
+  new C6 v today C3  won 63.3% lost 19.0% goals 2.39-1.34 diff +1.050 +-0.038 shots 5.5 passes 57
+  new C6 v today C6  won 13.9% lost 28.4% goals 0.22-0.40 diff -0.176 +-0.017 shots 0.5 passes 55
+  new C6 v coach     won 98.7% lost  0.2% goals 4.65-0.28 diff +4.370 +-0.042 shots 15.2 passes 41
+gen 4206, 7.67 h
+  new C3 v new C6    won 45.2% lost 30.6% goals 3.12-2.81 diff +0.309 +-0.036 shots 6.9 passes 19
+  new C3 v today C6  won 82.8% lost  5.4% goals 3.92-1.87 diff +2.042 +-0.036 shots 9.4 passes 28
+  new C3 v today C3  won 61.2% lost 24.3% goals 4.55-3.42 diff +1.131 +-0.052 shots 11.7 passes 37
+  new C6 v today C3  won 67.6% lost 14.4% goals 2.68-1.37 diff +1.311 +-0.039 shots 5.5 passes 58
+  new C6 v today C6  won 12.8% lost 31.4% goals 0.21-0.43 diff -0.217 +-0.016 shots 0.5 passes 54
+  new C6 v coach     won 98.4% lost  0.3% goals 4.76-0.29 diff +4.479 +-0.043 shots 15.3 passes 41
+gen 4393, 8.00 h
+  new C3 v new C6    won 49.8% lost 26.1% goals 3.42-2.92 diff +0.500 +-0.035 shots 7.4 passes 20
+  new C3 v today C6  won 82.7% lost  6.4% goals 4.01-1.93 diff +2.079 +-0.038 shots 9.4 passes 28
+  new C3 v today C3  won 59.5% lost 23.4% goals 4.50-3.38 diff +1.123 +-0.052 shots 11.8 passes 37
+  new C6 v today C3  won 72.2% lost 13.5% goals 2.99-1.42 diff +1.564 +-0.041 shots 6.1 passes 57
+  new C6 v today C6  won 19.8% lost 26.7% goals 0.33-0.40 diff -0.071 +-0.018 shots 0.6 passes 54
+  new C6 v coach     won 98.8% lost  0.3% goals 4.83-0.27 diff +4.560 +-0.042 shots 14.9 passes 42
+gen 4579, 8.34 h
+  new C3 v new C6    won 37.9% lost 40.3% goals 3.36-3.43 diff -0.067 +-0.040 shots 7.7 passes 21
+  new C3 v today C6  won 83.2% lost  5.5% goals 3.94-1.85 diff +2.090 +-0.037 shots 9.3 passes 28
+  new C3 v today C3  won 62.1% lost 24.0% goals 4.63-3.32 diff +1.310 +-0.054 shots 12.0 passes 36
+  new C6 v today C3  won 78.2% lost  9.4% goals 3.58-1.51 diff +2.072 +-0.044 shots 6.8 passes 56
+  new C6 v today C6  won 26.2% lost 23.6% goals 0.47-0.42 diff +0.044 +-0.020 shots 0.9 passes 56
+  new C6 v coach     won 98.9% lost  0.2% goals 4.81-0.28 diff +4.535 +-0.043 shots 14.8 passes 41
+gen 4764, 8.67 h
+  new C3 v new C6    won 34.8% lost 43.2% goals 3.37-3.54 diff -0.162 +-0.039 shots 7.8 passes 21
+  new C3 v today C6  won 81.2% lost  7.3% goals 4.00-2.00 diff +1.999 +-0.038 shots 9.4 passes 28
+  new C3 v today C3  won 62.9% lost 21.4% goals 4.61-3.33 diff +1.286 +-0.053 shots 12.2 passes 37
+  new C6 v today C3  won 75.8% lost 10.8% goals 3.29-1.51 diff +1.777 +-0.042 shots 6.4 passes 57
+  new C6 v today C6  won 23.5% lost 30.6% goals 0.42-0.51 diff -0.089 +-0.021 shots 0.8 passes 55
+  new C6 v coach     won 98.5% lost  0.3% goals 4.85-0.27 diff +4.575 +-0.043 shots 14.4 passes 42
+gen 4949, 9.00 h
+  new C3 v new C6    won 36.1% lost 42.6% goals 3.47-3.66 diff -0.194 +-0.041 shots 7.8 passes 22
+  new C3 v today C6  won 81.5% lost  6.4% goals 3.96-1.94 diff +2.023 +-0.038 shots 9.6 passes 28
+  new C3 v today C3  won 64.2% lost 21.8% goals 4.72-3.33 diff +1.382 +-0.053 shots 12.5 passes 37
+  new C6 v today C3  won 78.2% lost  8.9% goals 3.55-1.50 diff +2.052 +-0.043 shots 6.8 passes 54
+  new C6 v today C6  won 28.1% lost 28.7% goals 0.50-0.51 diff -0.008 +-0.022 shots 1.0 passes 53
+  new C6 v coach     won 98.8% lost  0.1% goals 4.94-0.26 diff +4.683 +-0.044 shots 15.0 passes 40
+gen 5135, 9.34 h
+  new C3 v new C6    won 36.2% lost 42.9% goals 3.59-3.77 diff -0.182 +-0.040 shots 7.9 passes 21
+  new C3 v today C6  won 81.9% lost  6.8% goals 3.91-1.93 diff +1.983 +-0.037 shots 9.5 passes 28
+  new C3 v today C3  won 68.2% lost 19.3% goals 4.98-3.35 diff +1.621 +-0.054 shots 12.1 passes 35
+  new C6 v today C3  won 79.4% lost  9.4% goals 3.69-1.53 diff +2.159 +-0.045 shots 6.7 passes 57
+  new C6 v today C6  won 23.0% lost 29.6% goals 0.45-0.54 diff -0.090 +-0.020 shots 0.9 passes 54
+  new C6 v coach     won 98.9% lost  0.1% goals 4.96-0.26 diff +4.694 +-0.044 shots 15.0 passes 40
+gen 5320, 9.67 h
+  new C3 v new C6    won 32.8% lost 45.6% goals 3.69-4.01 diff -0.320 +-0.040 shots 8.1 passes 22
+  new C3 v today C6  won 83.3% lost  5.4% goals 4.03-1.92 diff +2.103 +-0.037 shots 9.3 passes 28
+  new C3 v today C3  won 67.7% lost 20.1% goals 4.84-3.29 diff +1.548 +-0.053 shots 12.2 passes 36
+  new C6 v today C3  won 83.7% lost  5.9% goals 4.04-1.56 diff +2.484 +-0.045 shots 6.9 passes 57
+  new C6 v today C6  won 23.6% lost 29.4% goals 0.44-0.50 diff -0.056 +-0.021 shots 0.8 passes 58
+  new C6 v coach     won 98.4% lost  0.3% goals 5.02-0.28 diff +4.741 +-0.044 shots 15.0 passes 39
+gen 5506, 10.00 h
+  new C3 v new C6    won 30.9% lost 47.9% goals 3.87-4.28 diff -0.409 +-0.041 shots 8.1 passes 22
+  new C3 v today C6  won 83.0% lost  6.2% goals 3.99-1.97 diff +2.021 +-0.036 shots 9.1 passes 28
+  new C3 v today C3  won 70.2% lost 17.1% goals 5.04-3.28 diff +1.754 +-0.052 shots 11.9 passes 35
+  new C6 v today C3  won 85.0% lost  7.0% goals 4.22-1.60 diff +2.612 +-0.046 shots 7.3 passes 58
+  new C6 v today C6  won 32.9% lost 23.2% goals 0.61-0.47 diff +0.139 +-0.022 shots 1.1 passes 62
+  new C6 v coach     won 98.7% lost  0.1% goals 5.00-0.29 diff +4.708 +-0.043 shots 15.7 passes 39
+gen 5692, 10.34 h
+  new C3 v new C6    won 32.0% lost 45.6% goals 3.83-4.18 diff -0.345 +-0.040 shots 8.0 passes 21
+  new C3 v today C6  won 82.8% lost  5.5% goals 3.99-1.87 diff +2.117 +-0.037 shots 9.2 passes 27
+  new C3 v today C3  won 68.6% lost 18.4% goals 4.95-3.37 diff +1.574 +-0.052 shots 11.9 passes 34
+  new C6 v today C3  won 85.5% lost  5.7% goals 4.30-1.63 diff +2.667 +-0.046 shots 7.3 passes 57
+  new C6 v today C6  won 39.1% lost 22.6% goals 0.75-0.50 diff +0.251 +-0.024 shots 1.3 passes 61
+  new C6 v coach     won 98.5% lost  0.3% goals 4.79-0.29 diff +4.500 +-0.042 shots 15.1 passes 40
+gen 5879, 10.67 h
+  new C3 v new C6    won 29.2% lost 49.2% goals 3.86-4.38 diff -0.521 +-0.041 shots 8.1 passes 22
+  new C3 v today C6  won 82.4% lost  6.9% goals 4.02-1.97 diff +2.046 +-0.038 shots 9.2 passes 28
+  new C3 v today C3  won 69.3% lost 17.4% goals 4.99-3.36 diff +1.629 +-0.051 shots 12.0 passes 34
+  new C6 v today C3  won 86.6% lost  6.0% goals 4.38-1.60 diff +2.783 +-0.047 shots 7.4 passes 57
+  new C6 v today C6  won 36.0% lost 24.8% goals 0.73-0.55 diff +0.178 +-0.023 shots 1.3 passes 59
+  new C6 v coach     won 98.6% lost  0.3% goals 4.87-0.28 diff +4.588 +-0.043 shots 15.4 passes 40
+gen 6065, 11.01 h
+  new C3 v new C6    won 22.8% lost 56.3% goals 3.94-4.74 diff -0.799 +-0.019 shots 8.4 passes 22
+  new C3 v today C6  won 83.1% lost  6.1% goals 4.00-1.93 diff +2.072 +-0.019 shots 9.2 passes 28
+  new C3 v today C3  won 67.6% lost 18.8% goals 4.88-3.34 diff +1.543 +-0.026 shots 12.1 passes 34
+  new C6 v today C3  won 87.9% lost  5.1% goals 4.53-1.62 diff +2.914 +-0.023 shots 7.4 passes 57
+  new C6 v today C6  won 42.3% lost 20.7% goals 0.93-0.57 diff +0.351 +-0.013 shots 1.5 passes 60
+  new C6 v coach     won 98.4% lost  0.4% goals 4.76-0.29 diff +4.468 +-0.021 shots 14.7 passes 40

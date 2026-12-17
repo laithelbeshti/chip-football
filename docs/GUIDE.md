@@ -30,7 +30,7 @@ A browser opens with a match that has never been played before. If nothing opens
 Every match has a number, its **seed**. Same seed, same match:
 
 ```sh
-make play3d SEED=127     # always ends 3 - 2
+make play3d SEED=1236    # always ends 4 - 3
 make play TEAMS=baby     # C3 United gets a random brain
 make test                # checks the rules over thousands of matches
 ```
@@ -43,7 +43,7 @@ All the rules live in [`core/match.h`](../core/match.h), with the interesting nu
 constexpr int32_t GRAVITY = 25;          // mm per tick, every tick
 ```
 
-to `8`, then run `make play3d SEED=127` again. Match 127 now ends 2 - 0. The same players, confused by the physics.
+to `8`, then run `make play3d SEED=1236` again. The winner becomes the loser: 3 - 4. The same players, confused by the physics.
 
 More to try, one at a time:
 
@@ -76,7 +76,7 @@ Here's our own test run, from nothing, on an 8-thread laptop:
 | 7 minutes | 88% / 80% | 62% / 46% |
 | 18 minutes | 98% / 96% | 83% / 77% |
 
-The finished pair scored 3.4 goals a match and completed 71% of 44 passes. The teams in this repository had a longer education: 4.2 goals, 84% of 74 passes.
+The finished pair scored 3.4 goals a match and completed 71% of 44 passes. The teams in this repository had a longer education, with 11 hours on Kaggle: 7.4 goals, 92% of 75 passes.
 
 It prints a line every 20 rounds and always keeps the best evenly matched pair so far. For a quicker taste: `make school GENERATIONS=60`. Then `make play3d` to meet your team.
 

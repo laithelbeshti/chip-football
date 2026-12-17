@@ -139,3 +139,20 @@ Use the second exam, with the batches as they are. Not on the boards yet.
 
 Passing lost most of its advantage with the futsal rules. Cause unknown. The trained teams
 still pass (74 a match), but watch the passes in the Kaggle brains: C3 made 31 a match in the trial.
+
+## Eleven hours on Kaggle (2026-12-16 to 17)
+
+Two runs, same start and same seeds: 12 hidden neurons (as before) and 24.
+
+| | Small (12) | Big (24) |
+|---|---|---|
+| C3 against the old C6, at the end | 83% won | 80% won |
+| C6 against the old C3, at the end | 88% won | 19% won: passes the ball round, 1.7 shots a match |
+
+The final small pair was lopsided (C6 won 57-22), so C3 is round 5879 and C6 round 5135:
+413 C3 wins, 233 draws and 354 C6 wins in 1000 new matches. Goals 4.2 -> 7.4 a match, because
+52% of shots go in instead of 25%. Looked like a loophole, wasn't: they shoot 1 s after a
+control instead of 1.7 s, with the keeper 1.9 m from the middle instead of 1.4 m.
+
+Still weak: nobody is goal-side in 45% of attacks against C3. Ordering 3 players back instead
+of 2 doesn't fix it without new training: 10%, but matches dry up (1.9 goals, C6 wins 12%).

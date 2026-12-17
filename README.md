@@ -8,13 +8,13 @@
 
 </div>
 
-The goal up there isn't an illustration. It's tick 3,075 to 3,275 of match 127, drawn from the real match data, fingerprints included. You can replay it on your own computer and get the same goal, down to the millimetre:
+The goal up there isn't an illustration. It's tick 4,269 to 4,469 of match 1236: all five C3 players touch the ball, and it wins the match 4-3 with 17 seconds left. Drawn from the real match data, fingerprints included. You can replay it on your own computer and get the same goal, down to the millimetre:
 
 ```sh
-make play3d SEED=127
+make play3d SEED=1236
 ```
 
-<div align="center"><img src="docs/goal-3d.gif" alt="The same goal in the 3D viewer: the striker receives the ball, runs at goal and scores" width="640"><br><sub>The same goal from behind the striker. The viewer invents nothing: every move on screen comes from something that happened in the match.</sub></div>
+<div align="center"><img src="docs/goal-3d.gif" alt="The same goal in the 3D viewer: the striker draws the defenders and lays the ball off, and the right winger scores" width="640"><br><sub>The end of the same move, from behind the attack. The viewer invents nothing: every move on screen comes from something that happened in the match.</sub></div>
 
 ## Kick-off
 
@@ -25,8 +25,8 @@ An **ESP32-C3** is the brain of *C3 United*. An **ESP32-C6** is the brain of *Sp
 | **Stadium** | ESP32-C3-MINI-1, 160 MHz | ESP32-C6-WROOM-1, 160 MHz |
 | **Brain** | 492 weights, 986 bytes | 492 weights, 986 bytes |
 | **When it loses the ball** | 2 players drop back | 3 players drop back |
-| **Last 1,000 derbies in testing** | 364 wins | 435 wins (201 draws) |
-| **Against the hand-written coaches** | wins 97 to 98% | wins 95 to 97% |
+| **Last 1,000 derbies in testing** | 413 wins | 354 wins (233 draws) |
+| **Against the hand-written coaches** | wins over 99% | wins 98% |
 | **Private practice** | 46 half matches a minute | 55 half matches a minute |
 | **Other duties** | none | runs the live page for your phone |
 
@@ -75,31 +75,30 @@ Here is everything Sporting C6 knows. Not a link to it. All of it:
 <br>
 
 ```sh
-make match SEED=127 && ./build/sim --seed 127 --c6 \
-6300050148024f00400031ff7b0061fdeaffbefd25fdde00a8feb300a1005d004b00f7ff42fabf001eff14ffd6004ffe\
-70003f00bbfe940047fed7fecbff9cfe6fffd30049ff7aff340075fa69006fff3d02c5ff23fecfffa7ff7a01b2fda000\
-0fff47014b017b005eff610192ffe3ffd40391004a004900ea0066008dfe49ff96ffedfe69ff3afe7400d9ff0e00c1ff\
-4200ccfffdff7bfec2003cff2a00beff59006bff4d007402e8005f00edfe030081ffb6ff69002f0087003c003a0471ff\
-a4017401df00b3ffc8fe64008b004f009000fffef6fedafe2d007dff83ffad00bdffd2fcffff69ffcdffecfffd0085ff\
-7eff70ffd20086ff53ff43004102ddffa2ff0e003700e2ff4d03d2ff66ff4d005bff3fff2700ccffa2ff120189002507\
-0c00cfffebff8fffaaffc9ff1100a705f7ff330064fb9400dafd49ffa2ff3200c3fe8fffd905a1ff9cffd8ff68009ffe\
-c1ffb1ffa7f701fe47ffb1007eff7d02eaff08009cfebd0324fd1bfd92ff620077ff0a004300afff060076088d00adfe\
-38fef5ff0bfe970055fff300f3fdd8fd8303020188fc99009e008eff4500e1ffc6fa33018cfe51fd38ff50ffedffa2ff\
-390913001c00e2ffe8ff6dff5d005f0083ff41003000c20d67ff1effa2fe920051ff0500b8fe75006601d5ff47fdc6ff\
-e0ff770196ff230179f607004cff3aff9400110030ff9701e6feb30068000f00c20166ffefff7c001e007aff51ffaa00\
-4cfcbc006b005ffffeffeeff5afdf3ff2dfee200240020ffbdffb0ff80ff0c01fdfeae015100d6fbc7ff01ffc9ff5f01\
-defd98ffacff4eff29ff4dff2dfe17ffa1ffc3ff5dffcb00f8007a0005fd8e0093fcf0ff0f00090054fef400fdff1300\
-b3023d01d6ff8aff6500d1ffd2ff98004e017afcc7ff0d0319ff98feaf00590092ff270216016b0220000b001c004bff\
-bb01f7002fffbd0066fd08009dff4800a20118fea700e4ff35fee50107fee1ff920051ffc7fe3200ccff3e000d0161fc\
-fdff7cff4200f4ffcd01aa007500850005000e00e300aaff60fecf00b1ffb9ffe5ff3903ecfdcc004a000eff0a01a3ff\
-be00dcffd0fe1f019cfffcff86ffa3ffc0ff6cfffaff49ff29005ffd0e0158010a0167fffd00bc003000a2004cff01ff\
-adfe4e0037ffdbff80fec300a7ff3f00dd029b007201d0feb6ff68ff9fff89ff21ff50ffcffe23ffeeff59ffbcfe3400\
-38ffb000a5ff8ffbf600f2ff77007b00cbff71009b008d000aff420051006d00afff5a006200a500530043fc1dfd76ff\
-e8fb60ff8bffa2004dffe3fe39015aff560261004e002f002200e8fe050125ffa500a6fc130061008a00deff2401ffff\
-7dff240007007d00e9fc0100efff8800ccff0001cb01f2ff0300
+make match SEED=1236 && ./build/sim --seed 1236 --c6 \
+ddffb100160094ff38010d01a0ff94fc7a006bfe48ff510152ff780085ff870104019aff15fc2100a1ff5dff02014ffe2601\
+1a01fffdacffb0ffe3fef4ff4c00acff400108ff32ffc8fe28fc310086fe120296fe82ffddfe50fe1801a9fdbeff7c007302\
+c002190245008a0163feb700eb03340033fd5601b3fe230050fe57fd24009efff6ffcffe2f002a005401fbffbeff52ff5afe\
+fffd920092ffecfe260056ffe800be00af028e0067ffbbfc4dffa3ff7c00c1ff5300d2fe5e00a2027b00f7002d01110070fd\
+d4fee50022ffccffe000faff1efe79ff8c01cafeeeffd60176ff34fcfbffb2fdc7ffdfffd7006b00f3ff54007a029bff37fe\
+77005c02edfe0800b700c1fe54fe64028f0037ffd1ff0201d3feafff67fdba00e600fbff0d058600eefebdff0afdcefe4401\
+b300da024efebeff4ffb1e0092fd8900b4ff9cfff0ff5e00ef048d002900b5fe1701abfe6cff43ff04fa3efe28ff52019d00\
+8a002b0004005eff2b037dfb6bfb5ffe52015601fffe0e01a5fe1901c7060dff0bff4cffc1fe76fe59002b00e10019fdecfe\
+51027101a1fcb3010000c0fe7b027d006bfc3b012efe50febe01c2ff950064ff35075bfe41ff1f017000d0fe4f00060081ff\
+0d000c01950a6c01d7ffcb001e0069ff3800d6fe4500b501ff00ccfd80fd5201c0006a00930124f7680035fe88fdd4fe5c00\
+bb002b028bfee7007f003700a8011700470189001a007cffe3fe72002bfd07016f0080fe03ff050030fd77ffeffc51000302\
+c0ffb6ff7800e2ff5e00e2fe7602dbff24fb9600d8fe74004700dffca6fe8cfe12ff3cfe8301e7fc6bff61fe76003dfef4fe\
+e2000b0132fd73ff71fc2cff02ff990025fee2006600bc00cd01490309006cffaf000e0113ff9d012f0118fd8d00c2048afe\
+fdfe73ffa701ba00c101c000f90057ff6eff1e002800d6015e0051005bffeffbbefe93ffe7ff5c01c3fe7c017900b7fed500\
+cffd53013200390007ff03ff4dfe0801e4ff45fdfcffd6ff4f00a801db015c01acff46015401320140004bffcfff6aff6500\
+87ff6800cb0283fe8e015700340060009aff94000401c0ff7f019dffad000fffd3fe1100f2fe2e00ccfe31ff84fdf502daff\
+1701d6ffd201c4fffd000100a8ff8ffeaffefbfe0efe600220ff17ff430089ff2602cf018f01f2fd8e007eff5500d5ff9300\
+fafedbfce5fed7fea2fd75ffdeff58ff76ff310044fd46019d0159ff91ff70ff1400be00b500e8ffca01ccffe002b500e9ff\
+9cffa000b001adfd14fd8a0029fcb700ffff37000e0041ff0100d2fe7702d3001c004100330039ffc500a9ffe100defeffff\
+dbffa8ff8bff1301c8febb005aff26fea80042fd7d0073008cfecfff95001602cbff0300
 ```
 
-It ends `3 - 2`, hash `613bff90`. Change any digit and you've performed brain surgery.
+It ends `4 - 3`, hash `1c0700b3`. Change any digit and you've performed brain surgery.
 </details>
 
 A player with the ball lists his ideas: eight ways to run, low and high shots, a pass or a lob to each teammate. Each idea $x$ becomes 18 signals, and the network gives it one number:
@@ -136,7 +135,9 @@ For the big jumps there's `kaggle/`: the same C++ rules, translated for graphics
 | A laptop, 8 threads | 267 |
 | One Kaggle T4 card | up to 1,988 |
 
-After **8 minutes** of that, C3 United went from winning 36% of its matches against Sporting C6 to 46%.
+After **11 hours** of that, the new C3 United beat the old Sporting C6 in 82% of its matches, and the new C6 beat the old C3 in 79%. Those are the teams in this repository.
+
+A brain with twice the neurons trained just as long, on the same seeds. Its C6 discovered that you can't lose the ball if you never shoot: 99 passes and 1.7 shots a match. We kept the small one.
 
 ## Match report: how the robots kept cheating
 
@@ -158,7 +159,7 @@ The test that settled it needs no learning at all: let a coach play himself, but
 
 Based on the FIFA Futsal Laws, in integer arithmetic, in [one file](core/match.h): fouls and the sixth-foul 10 m kick, penalties, corners, kick-ins, the four-second rule, no second back-pass, headers, volleys, lobs, tired legs and a ball that bounces.
 
-A typical match: **4.2** goals · **17** shots · **74** passes, 84% of them completed · **7.4** fouls · **1.1** headers · **82%** of goals come after a pass.
+A typical match: **7.4** goals · **14** shots · **75** passes, 92% of them completed · **7.3** fouls · **92%** of goals come after a pass.
 
 ## Play
 
