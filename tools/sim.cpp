@@ -16,7 +16,6 @@
 
 using namespace cf;
 
-// Change the team names here.
 static const char* NAMES[2] = {"C3 United", "Sporting C6"};
 static const Mind COACHES[2] = {coach(ATTACKING), coach(PATIENT)};
 static const Mind LEARNED[2] = {learned(BRAIN_C3), learned(BRAIN_C6)};
@@ -44,8 +43,8 @@ static Stats play(uint32_t seed, const Mind& sa, const Mind& sb, FILE* out, int 
 
   Stats st;
   Events ev, ev2;
-  // Decisions take effect one turn (0.1 s) later. On the real chips that gap
-  // is the time available for the radio message to arrive.
+  // Decisions take effect one turn (0.1 s) later: on the real chips the radio
+  // message needs that time to arrive.
   TeamAction now[2] = {}, next[2] = {};
   std::string events;
   bool passed = false;  // the last kick was meant as a pass

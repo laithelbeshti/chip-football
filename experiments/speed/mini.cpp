@@ -1,3 +1,4 @@
+// Half a minute of a match as a bare RISC-V program, for emu.cpp to time.
 #include <stddef.h>
 #include <stdint.h>
 #include "brains/c3.h"

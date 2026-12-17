@@ -1,3 +1,4 @@
+// Compares exam settings over simulated nights of on-chip learning.
 #include <atomic>
 #include <cstdio>
 #include <cmath>

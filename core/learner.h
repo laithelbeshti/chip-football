@@ -1,10 +1,10 @@
-// Chip Football: learning small enough to run on the chip itself.
+// Chip Football: learning on the chip itself.
 // 1. Nudge the brain a little in a random direction, and in the opposite one.
 // 2. Both versions play the same practice matches. Remember which did better.
 // 3. After a batch of these, move the student towards what worked.
-// 4. Now and then the student sits an exam against the current champion, on
-//    fresh matches. One pass can be luck (about one in six), so then comes a
-//    second, longer and stricter exam. Only passing both replaces the champion.
+// 4. Now and then the student sits an exam against the champion, on fresh
+//    matches. A pass can be luck (about one in six), so a second, stricter exam
+//    follows. Only passing both replaces the champion.
 #pragma once
 #include "brain.h"
 
@@ -88,14 +88,13 @@ class Learner {
   int32_t pull[BRAIN_SIZE];  // which way each weight wants to move
 
   const Brain& nudged(uint32_t noise, int size) {
-    trial.back = student.back;  // the team's shape is the coach's order, not learned
+    trial.back = student.back;  // fixed, not learned
     for (int i = 0; i < BRAIN_SIZE; i++)
       trial.w[i] = (int16_t)(student.w[i] + (nextRandom(noise) & 0x10000 ? size : -size));
     return trial;
   }
 
   // Mostly the rival, sometimes a coach, so they don't forget the basics.
-  // Adding old brains to the mix was tried, and made a night less useful.
   int32_t practice(const Brain& b, uint32_t seed, int i) {
     Mind opponent = i % 8 == 3 ? coach(ATTACKING) : (i % 8 == 7 ? coach(PATIENT) : learned(rival));
     return playHalf(b, opponent, i & 1, seed);

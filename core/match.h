@@ -4,8 +4,7 @@
 #pragma once
 #include <stdint.h>
 
-// On the chips, code normally runs from slow flash memory through a small cache.
-// CF_HOT functions live in fast memory instead.
+// On the chips, CF_HOT functions run from fast RAM instead of slow flash.
 #if defined(ESP_PLATFORM)
 #define CF_TEXT2(n) #n
 #define CF_TEXT(n) CF_TEXT2(n)
@@ -28,49 +27,49 @@ constexpr int TICKS_PER_DECISION = 2;  // brains decide 10 times a second
 constexpr int32_t HALF_TICKS = 120 * TICKS_PER_SEC;
 constexpr int32_t MATCH_TICKS = 2 * HALF_TICKS;
 
-constexpr int32_t RUN_SPEED = 300;      // 6 m/s
-constexpr int32_t JOG_SPEED = 110;      // 2.2 m/s: faster than this is tiring
-constexpr int TIRED_LOSS = 50;          // an exhausted player loses this % of his speed
+constexpr int32_t RUN_SPEED = 300;              // 6 m/s
+constexpr int32_t JOG_SPEED = 110;              // 2.2 m/s: faster than this is tiring
+constexpr int TIRED_LOSS = 50;                  // an exhausted player loses this % of his speed
 constexpr int32_t RUN_ACCEL = 40;
-constexpr int32_t KICK_SPEED = 1100;    // 22 m/s at full power
-constexpr int32_t FAST_BALL = 700;      // above this the ball is hard to control
+constexpr int32_t KICK_SPEED = 1100;            // 22 m/s at full power
+constexpr int32_t FAST_BALL = 700;              // above this the ball is hard to control
 constexpr int32_t TACKLE_REACH = 1000;
-constexpr int TACKLE_FRONT = 300;    // out of 1000, per tick in reach: from the goal side
-constexpr int TACKLE_BEHIND = 40;  // the same, chasing from behind
-constexpr int BLOCK_SHOT = 900;      // out of 1000: a body in the way stops a shot
-constexpr int32_t SMOTHER_REACH = 1800;  // the same for keepers
+constexpr int TACKLE_FRONT = 300;               // out of 1000, per tick in reach: from the goal side
+constexpr int TACKLE_BEHIND = 40;               // the same, from behind
+constexpr int BLOCK_SHOT = 900;                 // out of 1000: a body in the way stops a shot
+constexpr int32_t SMOTHER_REACH = 1800;         // keepers dive at the feet of a player this close
 constexpr int SMOTHER_CHANCE = 150;
-constexpr int CARRY_SPEED = 75;     // % of full speed when running with the ball
+constexpr int CARRY_SPEED = 75;                 // % of full speed when running with the ball
 constexpr int32_t KEEPER_REACH = 1250;
-constexpr int CLOSE_SAVE = 600;          // out of 1000: keeper holds a shot from 4 m or less
-constexpr int FAR_SAVE = 970;          // out of 1000: keeper holds a shot from 14 m or more
-constexpr int CUT_PASS = 400;           // out of 1000: an opponent cuts out a moving pass
-constexpr int32_t SHOT_RANGE = 16000;    // nobody shoots from further away
-constexpr int32_t KEEPER_MAX_X = 6000;  // keepers stay near their own goal
-constexpr int CONTROL_TICKS = 5;   // a player needs this long before kicking
-constexpr int SETTLED_TICKS = 12;  // kicks get more accurate until this point
-constexpr int GOAL_PAUSE = 5 * TICKS_PER_SEC;  // celebrate, then walk back
+constexpr int CLOSE_SAVE = 600;                 // out of 1000: keeper holds a shot from 4 m or less
+constexpr int FAR_SAVE = 970;                   // out of 1000: keeper holds a shot from 14 m or more
+constexpr int CUT_PASS = 400;                   // out of 1000: an opponent cuts out a moving pass
+constexpr int32_t SHOT_RANGE = 16000;           // nobody shoots from further away
+constexpr int32_t KEEPER_MAX_X = 6000;          // keepers stay near their own goal
+constexpr int CONTROL_TICKS = 5;                // a player needs this long before kicking
+constexpr int SETTLED_TICKS = 12;               // kicks get more accurate until this point
+constexpr int GOAL_PAUSE = 5 * TICKS_PER_SEC;   // celebrate, then walk back
 constexpr int WALK_BACK = 4 * TICKS_PER_SEC;
 constexpr int KEEPER_HOLD = 3 * TICKS_PER_SEC;
-// Season 5: the futsal rules (FIFA Futsal Laws of the Game 2025-26).
-constexpr int FOUR_SECONDS = 4 * TICKS_PER_SEC;  // to take a restart, or for a keeper to release the ball
-constexpr int32_t GRAVITY = 25;          // mm per tick, every tick
-constexpr int32_t GOAL_HIGH = 2000;      // crossbar
-constexpr int32_t KEEP_AWAY = 5000;      // opponents at a restart
-constexpr int32_t AREA = 6000;           // penalty area: 6 m from the posts; penalty mark 6 m out
-constexpr int32_t LONG_KICK = 10000;     // from the sixth foul of a half: 10 m mark, no wall
+// Based on the FIFA Futsal Laws of the Game 2025-26.
+constexpr int FOUR_SECONDS = 4 * TICKS_PER_SEC; // to take a restart, or for a keeper to release the ball
+constexpr int32_t GRAVITY = 25;                 // mm per tick, every tick
+constexpr int32_t GOAL_HIGH = 2000;             // crossbar
+constexpr int32_t KEEP_AWAY = 5000;             // opponents at a restart
+constexpr int32_t AREA = 6000;                  // penalty area: 6 m from the posts; penalty mark 6 m out
+constexpr int32_t LONG_KICK = 10000;            // from the sixth foul of a half: 10 m mark, no wall
 constexpr int FREE_FOULS = 5;
-constexpr int32_t FOOT_HIGH = 500;       // up to here a ball is played as if it rolled
-constexpr int32_t CHEST_HIGH = 1300;     // up to here it can be controlled or volleyed
-constexpr int32_t HEAD_HIGH = 2150;      // up to here it can be headed, or caught by a keeper
-constexpr int32_t HEADER_SPEED = 620;    // 12 m/s
-constexpr int32_t THROW_SPEED = 800;     // 16 m/s: keepers throw
-constexpr int FOUL_FRONT = 14;           // out of 1000, per tick of challenging
+constexpr int32_t FOOT_HIGH = 500;              // up to here a ball is played as if it rolled
+constexpr int32_t CHEST_HIGH = 1300;            // up to here it can be controlled or volleyed
+constexpr int32_t HEAD_HIGH = 2150;             // up to here it can be headed, or caught by a keeper
+constexpr int32_t HEADER_SPEED = 620;           // 12 m/s
+constexpr int32_t THROW_SPEED = 800;            // 16 m/s: keepers throw
+constexpr int FOUL_FRONT = 14;                  // out of 1000, per tick of challenging
 constexpr int FOUL_BEHIND = 42;
 constexpr int FOUL_KEEPER = 16;
-constexpr int POKED_AWAY = 350;         // out of 1000: a tackle knocks the ball loose
-constexpr int PARRY = 350;              // out of 1000: a hard shot is pushed away, not held
-constexpr int SET_UP = 14;               // ticks between reaching a dead ball and kicking it
+constexpr int POKED_AWAY = 350;                 // out of 1000: a tackle knocks the ball loose
+constexpr int PARRY = 350;                      // out of 1000: a hard shot is pushed away, not held
+constexpr int SET_UP = 14;                      // ticks between reaching a dead ball and kicking it
 
 struct Vec {
   int32_t x, y;
@@ -82,7 +81,6 @@ CF_HOT int32_t clampi(int32_t v, int32_t lo, int32_t hi) {
   return v < lo ? lo : (v > hi ? hi : v);
 }
 
-// Whole-number square root, rounded down. This version runs on the chips.
 // Square roots of 64-255, times 16: a first guess that is right to 1 in 200.
 struct RootTable {
   uint8_t of[192];
@@ -96,6 +94,7 @@ struct RootTable {
 };
 constexpr RootTable ROOTS;
 
+// Whole-number square root, rounded down.
 CF_HOT __attribute__((noinline)) int32_t isqrtChip(uint64_t n) {
   if (n == 0) return 0;
   if (n <= UINT32_MAX) {  // nearly always, and much faster on a 32-bit chip
@@ -131,8 +130,7 @@ CF_HOT __attribute__((noinline)) int32_t isqrtChip(uint64_t n) {
   return (int32_t)r;
 }
 
-// The laptop has a fast square root in hardware. The result is corrected to be
-// identical to the chip version (`make test` compares them).
+// Laptops use their fast hardware root, corrected to give the same answer.
 CF_HOT int32_t isqrt(uint64_t n) {
 #if defined(__x86_64__)
   uint64_t r = (uint64_t)__builtin_sqrt((double)n);
@@ -164,8 +162,7 @@ CF_HOT Vec limitLength(Vec v, int32_t max) {
   return length(v) > max ? withLength(v, max) : v;
 }
 
-// Closest distance from point p to the line a-b. `along` is 0 at a, 1024 at b.
-// part * 1024 / whole, for part < whole. Long division, ten bits: the chips have
+// part * 1024 / whole, for part < whole. Long division, because the chips have
 // no 64-bit division.
 CF_HOT int32_t share1024(int64_t part, int64_t whole) {
   if (whole > INT32_MAX) return (int32_t)(part * 1024 / whole);
@@ -177,6 +174,8 @@ CF_HOT int32_t share1024(int64_t part, int64_t whole) {
   }
   return (int32_t)q;
 }
+// Closest distance, squared, from point p to the line a-b. `along` is 0 at a,
+// 1024 at b.
 CF_HOT int64_t distToSegment2(Vec p, Vec a, Vec b, int32_t* along = nullptr) {
   Vec d = b - a, q = p - a;
   int64_t len2 = (int64_t)d.x * d.x + (int64_t)d.y * d.y;
@@ -223,7 +222,7 @@ struct Match {
   Vec ball, ballVel;
   int32_t owner;      // player holding the ball, or -1
   int32_t lastTouch;  // last player to play it
-  int32_t outBy;      // last player it came off, for deciding who gets it when it goes out
+  int32_t outBy;      // last player it came off: decides who gets it when it goes out
   int32_t held;       // ticks the owner has had the ball
   int32_t shot;       // while a shot is on its way: how far out it was taken, in dm
   int32_t score[2];
@@ -239,7 +238,7 @@ struct Match {
   int32_t barred;     // took the restart: may not touch it again yet, or -1
   int32_t indirect;   // 1 = a goal would not count yet
   int32_t fouls[2];   // in this half
-  int32_t kept[2];    // 1 = this keeper has played the ball, and no rival has touched it since
+  int32_t kept[2];    // 1 = keeper played it, and no rival has touched it since
   uint32_t rng;
 };
 enum Dead { PLAY_ON, KICK_IN, CORNER, CLEARANCE, FREE_KICK, INDIRECT_KICK, TEN_METRES, PENALTY };
@@ -263,8 +262,8 @@ CF_HOT int teamOf(int player) { return player / TEAM; }
 CF_HOT bool isKeeper(int player) { return player % TEAM == 0; }
 CF_HOT Vec rotate(Vec p) { return {PITCH_L - p.x, PITCH_W - p.y}; }
 
-// Every player has a zone, as in table football, seen from his own team.
-// Without zones everyone crowds the ball and nobody is free for a pass.
+// Every player has a zone, seen from his own team. Without zones everyone
+// crowds the ball and nobody is free for a pass.
 struct Zone {
   int32_t x0, x1, y0, y1;
 };
@@ -390,7 +389,6 @@ CF_HOT void kickBall(Match& m, int k, Vec dir, int32_t power, int32_t loft, int3
   if (m.hands && speed > THROW_SPEED) speed = THROW_SPEED;
   if (type == EV_HEADER && speed > HEADER_SPEED) speed = HEADER_SPEED;
   Vec v = withLength(dir, speed);
-  // Harder kicks are less accurate, and so are rushed ones.
   // Hard kicks go from wild (speed / 4) right after a touch to steadier
   // (speed / 10). Gentle ones, like most passes, are always accurate.
   int32_t err = speed < FAST_BALL ? speed / 18 : speed / clampi(m.held, 4, 10);
@@ -415,7 +413,7 @@ CF_HOT void kickBall(Match& m, int k, Vec dir, int32_t power, int32_t loft, int3
   m.owner = -1;
   m.pl[k].cooldown = 8;
 
-  // It counts as a shot if it is hard, in the attacking half and on target-ish.
+  // A shot is hard, from the attacking half and roughly on target.
   bool right = teamOf(k) == 0;
   int32_t toGoal = right ? PITCH_L - m.ball.x : m.ball.x;
   int32_t vx = right ? v.x : -v.x;
@@ -425,7 +423,7 @@ CF_HOT void kickBall(Match& m, int k, Vec dir, int32_t power, int32_t loft, int3
     int32_t off = y - PITCH_W / 2;
     if (off > -2 * GOAL_HALF && off < 2 * GOAL_HALF) m.shot = 1 + toGoal / 100;
   }
-  // Passes are never hit at full power, so this is what the player meant.
+  // Full power means a shot: passes never use it.
   if (type != EV_PASS) ev.add(type, k, k);  // a header or a volley, and then what it was for
   ev.add(power == 255 ? EV_SHOT : EV_PASS, k, k);
 }
@@ -444,8 +442,8 @@ CF_HOT void movePlayers(Match& m, const PlayerAction* act) {
     p.tired = clampi(p.tired + effort / (effort > 0 ? 25 : 14), 0, 1000);
     if (length(p.vel) > 60) p.face = withLength(p.vel, 400);
   }
-  // Players cannot stand inside each other. Pushes are summed first so the
-  // order of the loop gives nobody an advantage.
+  // Players cannot stand inside each other. All pushes are added up first, so
+  // the order of the loop favours nobody.
   Vec push[PLAYERS] = {};
   for (int i = 0; i < PLAYERS; i++)
     for (int j = i + 1; j < PLAYERS; j++) {
@@ -614,8 +612,8 @@ CF_HOT void ballFree(Match& m, const PlayerAction* act, Events& ev) {
     int32_t high = m.z + (dx ? (int32_t)((int64_t)m.vz * (line - from.x) / dx) : 0);
     int32_t off = y - PITCH_W / 2;
     int defending = line ? 1 : 0;
-    // Straight from a kick-in or a clearance it does not count, and neither does
-    // a restart kicked straight into your own goal.
+    // No goal straight from a kick-in or a clearance, nor from a restart into
+    // your own goal.
     bool counts = !m.indirect && !(m.barred >= 0 && teamOf(m.barred) == defending);
     if (off > -GOAL_HALF && off < GOAL_HALF && high < GOAL_HIGH && counts) {
       int scorer = 1 - defending;
@@ -685,8 +683,8 @@ CF_HOT Vec wayOut(const Match& m, int i) {
   return q;
 }
 
-// A restart: the taker walks to the ball, the rivals keep their distance, and
-// then he has four seconds to play it.
+// A restart: the taker walks to the ball, the rivals keep their distance, then
+// he has four seconds to play it.
 CF_HOT void setPiece(Match& m, PlayerAction* act, Events& ev) {
   int t = m.taker, team = teamOf(t);
   bool ready = m.owner == t, legal = true;
@@ -787,7 +785,7 @@ CF_HOT void step(Match& m, const TeamAction& a, const TeamAction& b, Events& ev)
     ballFree(m, act, ev);
 }
 
-// One number that summarises the match. Chips compare it to detect drift.
+// One number that summarises the match. The chips compare it to prove they agree.
 CF_HOT uint32_t hashMatch(const Match& m) {
   uint32_t h = 2166136261u;
   auto mix = [&h](int32_t v) {

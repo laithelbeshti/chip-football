@@ -1,6 +1,6 @@
 // Chip Football: the learning brain.
-// Every player lists its options (pass, shoot, run somewhere...), a small neural
-// network gives each option a score, and the player takes the best one.
+// Every player lists its options (pass, shoot, run...), a small neural network
+// scores each one, and the player takes the best.
 // Integer maths only: 1024 means 1.0 for signals, 256 means 1.0 for weights.
 #pragma once
 #include "bot.h"
@@ -15,7 +15,7 @@ constexpr int BRAIN_SIZE = netSize(BALL_IN) + netSize(MOVE_IN);
 
 struct Brain {
   int16_t w[BRAIN_SIZE];
-  int16_t back = 0;  // style: how many players get behind the ball to defend
+  int16_t back = 0;  // how many players get behind the ball to defend
 };
 
 constexpr int32_t ONE = 1024;
@@ -33,8 +33,8 @@ CF_HOT int32_t score(const int16_t* w, const int32_t* in, int n) {
   return out;
 }
 
-// The same score, for many options that share some inputs: those are added up
-// once, and inputs that are zero are skipped.
+// The same score, faster: inputs shared by all options are added up once, and
+// zeros are skipped.
 template <int N>
 struct Scorer {
   const int16_t* w;
@@ -99,7 +99,7 @@ CF_HOT void ballInputs(const View& v, int me, OptionType kind, Vec target, int32
       signal(dist(v.ball, GOAL_THEIRS), 20000),
       type == SHOOT ? signal(absi(v.opp[0].y - target.y), 3000) : 0,
       signal(dist(target, GOAL_THEIRS), 20000),
-      // How rushed this kick would be. Lets it learn to settle the ball first.
+      // how rushed this kick would be
       type == SHOOT ? rushed : 0,
       kind == PASS && dist(v.ball, target) / 32 + 260 >= FAST_BALL ? rushed : 0,
       kind == LOB ? ONE : 0,
@@ -197,7 +197,7 @@ CF_HOT void brainWithoutBall(const View& v, const Brain& b, int me, Vec goingTo,
         signal(dist(t, GOAL_THEIRS), 20000),
         0,
     };
-    // Is this the way I am already running? Lets it learn not to dither.
+    // Is this the way I am already running?
     int64_t along = (int64_t)way.x * v.meVel[me].x + (int64_t)way.y * v.meVel[me].y;
     in[MOVE_IN - 1] = clampi((int32_t)(along / 1000), -900, 900) * ONE / 900;
 #ifdef SPY
@@ -215,9 +215,8 @@ CF_HOT void brainWithoutBall(const View& v, const Brain& b, int me, Vec goingTo,
 }
 
 // Getting back: when the rivals attack, `count` players get between the ball and
-// our goal. One covers the player who presses, the others take the most dangerous
-// free attackers. They drop early, so that they are waiting when the attack comes.
-// Each job goes to whoever is closest to it.
+// our goal. One covers the presser, the others mark the most dangerous attackers.
+// Each job goes to whoever is closest.
 CF_HOT void getBack(const View& v, int count, int presser, bool* busy, TeamAction& out) {
   bool marked[TEAM] = {};
   for (int job = 0; job < count; job++) {
@@ -256,8 +255,7 @@ CF_HOT void getBack(const View& v, int count, int presser, bool* busy, TeamActio
 CF_HOT TeamAction think(const View& v, const Brain& b) {
   TeamAction out = {};
   Vec goingTo = insidePitch({v.ball.x + v.ballVel.x * 6, v.ball.y + v.ballVel.y * 6});
-  // Closing down the ball is instinct too: the player who can get nearest to it
-  // always goes. Left to choose, both teams ended up standing and watching.
+  // Pressing is instinct: the player who can get nearest to the ball goes.
   int presser = 0;
   if (v.owner < 0 || v.owner >= TEAM) {
     int64_t best = INT64_MAX;

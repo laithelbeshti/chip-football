@@ -1,8 +1,8 @@
 // Trains both teams on Kaggle's two graphics cards: C3 on the first, C6 on the second.
 //   league <hours> <pairs> <folder with c3.weights and c6.weights> [seed]
-// Same method as tools/train.cpp (evolution strategies), with many more copies
-// and a league of opponents: the rival now, the rival's past, his own past, coaches.
-// Weights files always hold 12-neuron brains at the start; NEURONS can be bigger.
+// The method of tools/train.cpp with many more copies, against a league: the
+// rival now, the rival's past, their own past, and the coaches.
+// Starts from 12-neuron brains; NEURONS can be bigger.
 #include <algorithm>
 #include <chrono>
 #include <cmath>
@@ -193,7 +193,7 @@ int main(int argc, char** argv) {
   auto begin = std::chrono::steady_clock::now();
   auto since = [&] { return std::chrono::duration<double>(std::chrono::steady_clock::now() - begin).count(); };
   printf("%d neurons, %d weights, %d copies x %d matches per team and generation\n", HIDDEN, N, 2 * pairs, SCENARIOS);
-  {  // which way of filling the card is fastest here?
+  {  // find the fastest way to fill the card
     std::vector<Job> jobs;
     for (int i = 0; i < 16384; i++) jobs.push_back({0, 1, i & 1, HALF_TICKS, (uint32_t)i + 1});
     double best = 1e9; int b0 = BATCH, b1 = BLOCK;

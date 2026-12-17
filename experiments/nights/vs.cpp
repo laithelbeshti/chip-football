@@ -1,3 +1,4 @@
+// Plays brains saved from the boards (hex files) against the installed ones.
 #include <cstdio>
 #include <cstring>
 #include <cmath>

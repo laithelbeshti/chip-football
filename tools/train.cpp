@@ -3,7 +3,7 @@
 // Writes brains/c3.h, brains/c6.h, the untrained brains/baby.h, and a log of
 // the results against the coaches and each other in brains/progress.csv.
 // To keep the derby close, a clear favourite rests while the underdog trains,
-// and the two brains are only saved together, when they are evenly matched.
+// and the two brains are always saved as a pair.
 #include <algorithm>
 #include <atomic>
 #include <chrono>
@@ -25,8 +25,8 @@ constexpr int N = BRAIN_SIZE;
 constexpr int PAIRS = 64;      // each nudge is tried in both directions
 constexpr int SCENARIOS = 8;   // matches played by every copy
 constexpr float SIGMA = 0.1f;  // size of the random nudges
-constexpr float SHOT_COST = 0.0f;   // style: don't waste shots...
-constexpr float PASS_BONUS = 0.0f;  // ...and keep the ball moving
+constexpr float SHOT_COST = 0.0f;   // reward: minus this per shot
+constexpr float PASS_BONUS = 0.0f;  // reward: plus this per pass
 constexpr uint32_t EXAM_SEED = 900000000;  // exam matches are never trained on
 
 struct Result {
@@ -85,8 +85,8 @@ static Brain toBrain(const Weights& w, int back) {
 struct Squad {
   const char* file;
   const char* symbol;
-  float attack, defence;  // personality: value of a goal scored / conceded
-  int back = 0;           // and how many get behind the ball to defend
+  float attack, defence;  // value of a goal scored / conceded
+  int back = 0;           // how many get behind the ball to defend
   Weights w = Weights(N), m = Weights(N), v = Weights(N);
   std::vector<Brain> past;
   int steps = 0;
@@ -101,7 +101,7 @@ static void learn(Squad& s, const Brain& rival, float progress, std::mt19937& rn
 
   // Everyone plays the same opponents with the same dice, so it is a fair test.
   Mind opponents[SCENARIOS];
-  // A rival who never gets back: they must learn to punish that.
+  // A rival who never gets back, so they learn to punish that.
   Brain open = rival;
   open.back = 0;
   uint32_t seeds[SCENARIOS];
@@ -111,7 +111,7 @@ static void learn(Squad& s, const Brain& rival, float progress, std::mt19937& rn
     sides[k] = rng() & 1;
     const Brain& old = s.past[rng() % s.past.size()];
     Mind menu[4] = {coach(ATTACKING), coach(PATIENT), learned(rival), learned(old)};
-    if (s.strong) menu[k < 4 ? 0 : 1] = learned(rival);  // the coaches are easy now: study the rival
+    if (s.strong) menu[k < 4 ? 0 : 1] = learned(rival);  // strong teams study the rival more
     opponents[k] = k == 5 ? coach(SOLO) : (k == 2 || k == 6 || k == 7 ? learned(open) : menu[k % 4]);
   }
 
@@ -249,8 +249,8 @@ int main(int argc, char** argv) {
         writeBrain(std::string("build/") + s.file + "-latest.h", s.symbol, s.w, s.back, "Latest, not matched.");
         writeBrain(std::string("build/") + s.file + "-g" + std::to_string(g) + ".h", s.symbol, s.w, s.back, "Snapshot.");
       }
-      // Save the newest strong pair that is close, or the closest pair so far.
-      // Until there is a strong pair: the best one so far, so a short run is never wasted.
+      // Save the newest strong pair that is evenly matched, or the closest so
+      // far. Until there is a strong pair, save the best one.
       double gap = std::abs(derby - 0.5);
       bool strong = weakest > 0.85;
       bool keep = g == 0 || (strong ? !anyStrong || gap < 0.08 || gap < bestGap : !anyStrong && weakest > bestWeakest);

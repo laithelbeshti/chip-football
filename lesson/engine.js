@@ -1,5 +1,5 @@
-// Chip Football in JavaScript: the same match and the same brains as core/*.h (season 5).
-// Checked against the C++ version tick by tick (see lesson/check.sh).
+// Chip Football in JavaScript: the same match and the same brains as core/*.h.
+// lesson/check.sh compares it with the C++ version, tick by tick.
 // The whole match is 108 whole numbers: 10 players x 8, then the rest.
 const CF = (() => {
   const L = 40000, W = 20000, MID = 10000, GOAL = 1500, HALF = 2400, FULL = 4800, AREA = 6000;

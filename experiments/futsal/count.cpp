@@ -1,3 +1,4 @@
+// Counts every kind of event per match, and how long the ball is dead or in the air.
 #include <cstdio>
 #include "brains/c3.h"
 #include "brains/c6.h"

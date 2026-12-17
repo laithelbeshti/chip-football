@@ -23,7 +23,7 @@ match: build/sim
 	@# One self-contained page: sandboxed browsers cannot load a second file.
 	@sed -e '/<script src="replay.js">/{' -e 's/.*/<script>/' -e 'r viewer/replay.js' -e 'a </script>' -e '}' viewer/index.html > viewer/match.html
 
-# The same match in 3D: third-person camera, slide tackles, dives.
+# The same, in 3D.
 play3d: build/sim
 	@./build/sim --seed $(SEED) --teams $(TEAMS) --replay viewer/replay.js
 	@python3 tools/pack3d.py
@@ -37,22 +37,21 @@ build/train: tools/train.cpp $(CORE)
 	@mkdir -p build brains
 	$(CXX) $(CXXFLAGS) -O3 -pthread -o $@ tools/train.cpp
 
-# Start again from random weights, without a coach. REPLACES the teams in brains/.
+# New teams from random weights, without a coach. REPLACES the teams in brains/.
 train: build/train
 	@./build/train $(GENERATIONS)
 
-# From zero, the way our teams really began: copy a coach first, then practise.
-# REPLACES the teams in brains/.
 build/copy: tools/copy.cpp $(CORE)
 	@mkdir -p build brains
 	$(CXX) $(CXXFLAGS) -O3 -o $@ tools/copy.cpp
 
+# New teams from zero: copy a coach, then practise. REPLACES the teams in brains/.
 school: build/copy build/train
 	@./build/copy attacking brains/c3.weights
 	@./build/copy patient brains/c6.weights
 	@./build/train $(GENERATIONS) --resume
 
-# Simulate nights of on-chip learning, to choose its settings.
+# Simulates nights of on-chip learning, to choose its settings.
 night: tools/night.cpp core/learner.h $(CORE) $(wildcard brains/*.h)
 	@mkdir -p build
 	$(CXX) $(CXXFLAGS) -O3 -pthread -o build/night tools/night.cpp
@@ -78,7 +77,7 @@ esp-check: $(CORE)
 clean:
 	rm -rf build viewer/replay.js viewer/match.html viewer/match3d.html
 
-# The real chips. Ports are found by asking each board what it is.
+# The real chips.
 ARDUINO = $(firstword $(shell command -v arduino-cli) $(wildcard $(HOME)/.local/share/flatpak/app/cc.arduino.IDE2/x86_64/stable/*/files/arduino-ide/resources/app/lib/backend/resources/arduino-cli))
 BUILD_CHIP = "$(ARDUINO)" compile --warnings default --build-property "compiler.cpp.extra_flags=-I$(CURDIR)" --build-property "compiler.optimization_flags=-O2" firmware/team
 
@@ -94,11 +93,11 @@ firmware: firmware/team/page.h
 update: firmware
 	@./tools/flash.sh update
 
-# Starts again with the laptop's teams. ERASES everything the chips learned.
+# Installs the laptop's teams. ERASES everything on both boards.
 flash: firmware
 	@./tools/flash.sh
 
-# Watch the chips play. They don't need the laptop, only power.
+# Watch the chips play: by cable if both are plugged in, or else over Bluetooth.
 live: build/sim
 	@python3 tools/live.py
 

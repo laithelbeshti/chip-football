@@ -1,4 +1,4 @@
-// Trained on Kaggle, 16 December 2026: small brain, round 5879 (kaggle/results/small).
+// C3 United, trained on Kaggle (kaggle/results/small/c3-g5879.weights).
 #pragma once
 #include "../core/brain.h"
 static const cf::Brain BRAIN_C3 = {{

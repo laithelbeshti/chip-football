@@ -1,3 +1,4 @@
+// Checks that the fast maths gives exactly the same answers as the simple maths.
 #include <cstdio>
 #include "core/brain.h"
 using namespace cf;

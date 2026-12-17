@@ -24,7 +24,7 @@ function disc(s,x,y,i,o={}){const g=s.g,r=Math.max(7,600*s.k);g.beginPath();g.ar
 function ball(s,x,y,c='#fff'){const g=s.g;g.beginPath();g.arc(s.X(x),s.Y(y),Math.max(3.5,260*s.k),0,7);g.fillStyle=c;g.fill();g.strokeStyle='#000';g.lineWidth=1.2;g.stroke()}
 function topDown(s,run){flat(s);for(let i=0;i<10;i++)disc(s,...run.at(i*8),i);ball(s,...run.at(CF.BX))}
 
-// ================= the stadium =================
+// ---- the stadium ----
 const NAMES={c3:"C3, on the boards",c6:"C6, on the boards",k3:"C3 after 8 min on Kaggle",k6:"C6 after 8 min on Kaggle",baby:"Newborn (random)",at:"Coach: attacking",pa:"Coach: patient"},mind=k=>k==='at'?CF.ATTACKING:k==='pa'?CF.PATIENT:BR[k];
 const optsHtml=(sel,ks)=>ks.map(k=>`<option value="${k}"${k===sel?' selected':''}>${NAMES[k]}</option>`).join('');
 $('ha').innerHTML=optsHtml('c3',Object.keys(NAMES));$('hb').innerHTML=optsHtml('c6',Object.keys(NAMES));
@@ -71,7 +71,7 @@ const st=stage('stadium',w=>cl(w*.47,250,620),(s,dt)=>{const{g,w,h}=s;
  if(party>0){const k=cl((3.2-party)*5,0,1);g.save();g.translate(w/2,h*.56);g.scale(k,k);g.textAlign='center';g.textBaseline='middle';g.font=`800 ${cl(w*.17,60,190)}px "Barlow Condensed",sans-serif`;g.lineWidth=w*.012;g.lineJoin='round';g.strokeStyle='#081c0f';g.strokeText('GOAL',0,0);g.fillStyle=partyT?B:A;g.fillText('GOAL',0,0);g.restore()}});
 st.fit=()=>{const c=document.createElement('canvas'),rh=Math.max(10,Math.ceil(st.h*.3/6));st.cs=rh;c.width=st.w*2;c.height=rh*12;const g=c.getContext('2d');g.scale(2,2);for(let r=0;r<6;r++){const y=r*rh;g.fillStyle=r%2?'#0a2413':'#081e10';g.fillRect(0,y,st.w,rh);const sz=rh*.3;for(let x=(r%2)*sz;x<st.w;x+=sz*2.5){if(Math.random()<.08)continue;const l=x/st.w,f=Math.random();g.fillStyle=f<.45?(l<.5?'#c9701f':'#2f7fb8'):f<.65?'#c8d3c5':f<.85?'#3d5a47':'#6b7d6d';g.globalAlpha=.45+r*.09;g.fillRect(x,y+rh*.52,sz*1.7,rh*.5);g.fillStyle='#c79a77';g.beginPath();g.arc(x+sz*.85,y+rh*.36,sz*.62,0,7);g.fill();g.globalAlpha=1}}st.crowd=c};st.fit();
 
-// ================= 108 numbers =================
+// ---- 108 numbers ----
 const REST=['ball x','ball y','ball speed x','ball speed y','who has it','last to play it','out off','ticks held','shot from (dm)','C3 goals','C6 goals','tick','goal pause','started match','next kick-off','ball height','ball climbing','in hands','restart','taker','taker waits','may not touch','no direct goal','C3 fouls','C6 fouls','C3 keeper played','C6 keeper played','dice'];
 let wr=new Run(BR.c3,BR.c6,7),wo=wr.g.m.slice(),wPlay=false;for(let i=0;i<60;i++)wr.g.tick();wr.prev.set(wr.g.m);wo.set(wr.g.m);
 $('nums').innerHTML='<thead><tr><th>player</th>'+['x','y','speed x','speed y','face x','face y','wait','tired'].map(x=>`<th>${x}</th>`).join('')+'</tr></thead><tbody>'+Array.from({length:10},(_,i)=>`<tr class="${i>4?'y':'x'}"><th>${i>4?'C6':'C3'} ${i%5+1}</th>${'<td></td>'.repeat(8)}</tr>`).join('')+'</tbody>';
@@ -83,7 +83,7 @@ $('w1').onclick=()=>wstep(1);$('w20').onclick=()=>wstep(20);$('wp').onclick=()=>
 $('wm').onclick=()=>{const h=$('hash').textContent;const m=wr.g.m;m[CF.BX]+=m[CF.BX]>=40000?-1:1;wr.prev.set(m);nums();$('hashSay').textContent=`One number changed by 1. The hash went from ${h} to ${$('hash').textContent}.`};
 let wa=0;stage('worldC',.53,(s,dt)=>{if(wPlay){wa+=dt*5;if(wa>=1){wa=0;wstep(1)}}topDown(s,wr)});
 
-// ================= drift =================
+// ---- drift ----
 let da,db,dk,dh,dSp=2;function dReset(){const s=rs();da=new Run(BR.c3,BR.c6,s);db=new Run(BR.c3,BR.c6,s);dk=0;dh=[];$('dN').disabled=false;$('dSay').textContent='Both copies are identical so far.'}dReset();
 const apart=()=>{let d=0;for(let i=0;i<10;i++)d+=Math.hypot(da.g.m[i*8]-db.g.m[i*8],da.g.m[i*8+1]-db.g.m[i*8+1]);return d/10};
 $('dR').onclick=dReset;$('dS').onclick=()=>{dSp=dSp===2?8:dSp===8?1:2;$('dS').textContent='Speed '+dSp+'x'};
@@ -94,7 +94,7 @@ let dPause=still;stage('driftC',.53,(s,dt)=>{if(!da.g.over){da.acc+=dt*20*dSp;wh
 stage('driftG',w=>cl(w*.2,90,130),s=>{const{g,w,h}=s;g.fillStyle='#0c3a1c';g.fillRect(0,0,w,h);const x=t=>10+t/4800*(w-20),y=d=>h-22-Math.min(1,d/15000)*(h-46);g.font='14px Barlow,sans-serif';g.fillStyle='#d3e8d6';g.textAlign='left';g.textBaseline='top';g.fillText('Average distance between the copies, 0 to 15 m',10,6);g.textBaseline='alphabetic';g.fillText('kick-off',10,h-5);g.textAlign='right';g.fillText('full time',w-10,h-5);
  if(dk){g.strokeStyle='#fff8';g.setLineDash([4,4]);g.beginPath();g.moveTo(x(dk),26);g.lineTo(x(dk),h-22);g.stroke();g.setLineDash([])}g.strokeStyle=A;g.lineWidth=2.5;g.beginPath();dh.forEach(([t,d],i)=>i?g.lineTo(x(t),y(d)):g.moveTo(x(t),y(d)));g.stroke()});
 
-// ================= radio =================
+// ---- radio ----
 let R;function rReset(){const s=rs();R={now:0,q:[],dead:0,lost:0,sent:0,wait:0,ch:[0,1].map(i=>{const m=CF.start(s),n=new Int16Array(30);return{m,turn:0,mine:{0:n,1:CF.think(m,i,i?BR.c6:BR.c3)},their:{0:n},next:400,sent:-99,stuck:0,ev:[]}})}}rReset();
 let rRep=true;$('rr').onclick=()=>{rRep=!rRep;$('rr').setAttribute('aria-pressed',rRep);$('rr').textContent=rRep?'Repeat the last 4 turns':'Repeats are off'};$('rx').onclick=rReset;
 $('rl').oninput=()=>$('rlv').textContent=$('rl').value+'%';$('rt').oninput=()=>$('rtv').textContent=$('rt').value==1?'real speed':$('rt').value+'x slower';
@@ -113,7 +113,7 @@ stage('radioC',w=>w<620?330:cl(w*.36,330,400),(s,dt)=>{const{g,w,h}=s;s.acc=(s.a
 const PART=[['magic',4,'#8fdc9d',"A fixed number that means \"this is a Chip Football message, this version\". Anything else on the air is ignored."],['kind, team',2,'#ffe08a','Still looking for a rival, or playing? And which team is talking?'],['my number',4,'#ffb3a3','The random number this chip picked for this match.'],['your number',4,'#ffb3a3',"The rival's number, sent back as proof it was heard. The match only starts when both have heard each other."],['turn',4,'#d7c4ff','Which turn the first set of moves is for.'],['hash',8,'#ffffff',"The sender's fingerprint of the match, and for which turn. If the two ever differ, both stop: something is wrong."],...[0,1,2,3].map(i=>['moves'+(i?' -'+i:''),30,['#ff8a1f','#ffa654','#ffc085','#ffd9b5'][i],i?`The moves from ${i} turn${i>1?'s':''} earlier, in case that message was lost.`:'The newest moves: 5 players x 6 bytes. Run x, run y, kick x, kick y, power and loft. Zero power means no kick. Loft makes it fly.'])];
 $('strip').innerHTML=PART.map((p,i)=>`<button style="flex:${p[1]} 1 0;background:${p[2]}" aria-label="${p[0]}" data-i="${i}"></button>`).join('');const pick=i=>{$('stripSay').innerHTML=`<b>${PART[i][0]}, ${PART[i][1]} bytes.</b> ${PART[i][3]}`};$('strip').onclick=e=>{const i=e.target.dataset.i;i&&pick(+i)};pick(6);
 
-// ================= the brain =================
+// ---- the brain ----
 $('bb').innerHTML=optsHtml('c3',['c3','c6','k3','k6','baby']);let bm,bl=[],bi=0,drag=-1;
 const DIR=['forward','forward right','right','back right','back','back left','left','forward left'];
 function bName(i){const o=bl[i],side=o.to<0?'left':'right';return['Shoot low '+side,'Pass to '+(o.to+1),'Run '+DIR[o.to],'Lob to '+(o.to+1),'Shoot high '+side][o.type]}
@@ -141,7 +141,7 @@ stage('netC',w=>w<620?560:520,(s,dt)=>{const{g,w,h}=s,o=bl[bi],W=BR[$('bb').valu
  g.textBaseline='middle';g.font=(w<620?'13px':'15px')+' Barlow,sans-serif';for(let i=0;i<18;i++){const v=o.in[i]/1024;node(lx,iy(i),v,7);g.textAlign='right';g.fillStyle=v?'#fff':'#8fa896';g.fillText(INN[i]+(w<620?'':'  '+v.toFixed(2)),lx-12,iy(i))}for(let j=0;j<12;j++)node(hx,hy(j),o.hid[j]/1024,11);
  g.beginPath();g.arc(ox,oy,32,0,7);g.fillStyle='#fff';g.fill();g.fillStyle='#10251a';g.textAlign='center';g.font='800 22px "Barlow Condensed",sans-serif';g.fillText((o.s/262144).toFixed(2),ox,oy);g.fillStyle='#fff';g.fillText('Score',ox,oy-46);$('netT').textContent='How "'+bName(bi).toLowerCase()+'" got its score'});
 
-// ================= hill =================
+// ---- hill ----
 const HILL=[[.74,.3,.2,1],[.3,.7,.16,.62],[.55,.62,.22,.35],[.15,.2,.12,.4]],hf=(x,y)=>HILL.reduce((a,[u,v,r,k])=>a+k*Math.exp(-((x-u)**2+(y-v)**2)/(2*r*r)),0);
 const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(6.2832*Math.random());let hp,path,tries=[],stepN,auto=false,hTimer=0;
 const e0=()=>{hp=[.08+Math.random()*.3,.35+Math.random()*.55];if(Math.random()<.5)hp=[.45+Math.random()*.2,.85];path=[hp.slice()];tries=[];stepN=0;$('eSay').textContent='A simplified drawing. The real map has 492 directions, not two.'};e0();
@@ -152,7 +152,7 @@ const hs=stage('hillC',w=>w*.62,(s,dt)=>{const{g,w,h}=s;if(auto&&(hTimer+=dt)>.2
  g.strokeStyle=A;g.lineWidth=3.5;g.lineJoin='round';g.beginPath();path.forEach((p,i)=>i?g.lineTo(...P(p)):g.moveTo(...P(p)));g.stroke();g.beginPath();g.arc(...P(hp),9,0,7);g.fillStyle=A;g.fill();g.strokeStyle='#081c0f';g.lineWidth=2;g.stroke();g.font='15px Barlow,sans-serif';g.fillStyle='#fff';g.textAlign='left';g.textBaseline='alphabetic';g.fillText('weight 1 →',12,h-12);g.save();g.translate(22,h-34);g.rotate(-1.5708);g.fillText('weight 2 →',0,0);g.restore()});
 hs.fit=()=>{const n=130,m=80,c=document.createElement('canvas');c.width=n;c.height=m;const g=c.getContext('2d'),d=g.createImageData(n,m);for(let y=0;y<m;y++)for(let x=0;x<n;x++){let v=hf((x+.5)/n,(y+.5)/m);v=Math.min(1,Math.floor(v*11)/11.5);const k=(y*n+x)*4;d.data[k]=8+v*105;d.data[k+1]=42+v*165;d.data[k+2]=22+v*60;d.data[k+3]=255}g.putImageData(d,0,0);hs.img=c};hs.fit();
 
-// ================= real training, in background workers =================
+// ---- real training, in background workers ----
 let tw=[],tb=BR.baby.slice(),tOn=false,tH=[[0,0]],tN=0,tU=0,tBest=BR.baby.slice(),tRun=null,tGen=0,jid=0;const jobs=new Map();
 function workers(){if(tw.length)return;const src=$('engine').textContent.split('const B64')[0]+';onmessage=e=>{const{id,w,r,s,d}=e.data;postMessage({id,v:CF.half(w,r,s,d)})}';const url=URL.createObjectURL(new Blob([src],{type:'text/javascript'}));const n=cl((navigator.hardwareConcurrency||4)-1,1,8);for(let i=0;i<n;i++){const w=new Worker(url);w.onmessage=e=>{const f=jobs.get(e.data.id);jobs.delete(e.data.id);f&&f[0](e.data.v)};w.onerror=e=>{for(const f of jobs.values())f[1](e);jobs.clear()};tw.push(w)}}
 const playHalf=(w,s,d)=>new Promise((y,n)=>{const id=jid++;jobs.set(id,[y,n]);tw[id%tw.length].postMessage({id,w,r:BR.baby,s,d})});
@@ -168,7 +168,7 @@ stage('trainG',w=>cl(w*.42,190,280),s=>{const{g,w,h}=s;g.fillStyle='#081c0f';g.f
  g.strokeStyle=A;g.lineWidth=3;g.beginPath();tH.forEach((p,i)=>i?g.lineTo(x(p[0]),y(p[1])):g.moveTo(x(p[0]),y(p[1])));g.stroke();for(const p of tH){g.beginPath();g.arc(x(p[0]),y(p[1]),4,0,7);g.fillStyle=A;g.fill()}});
 stage('trainW',w=>{const c=w<520?24:41;return Math.ceil(492/c)*(w/c)},s=>{const{g,w,h}=s,n=w<520?24:41,k=w/n;g.fillStyle='#081c0f';g.fillRect(0,0,w,h);for(let i=0;i<492;i++){const v=cl(tb[i]/220,-1,1);g.globalAlpha=.12+.88*Math.abs(v);g.fillStyle=v>0?A:B;g.fillRect(i%n*k+.5,(i/n|0)*k+.5,k-1,k-1)}g.globalAlpha=1});
 
-// ================= kicks =================
+// ---- kicks ----
 let kShot=true,kNew=true,kK=[];function kicks(){const held=+$('kH').value,d=$('kD').value*1000;$('kHv').textContent=(held/20).toFixed(2)+' s';$('kDv').textContent=d/1000+' m';$('kDl').style.visibility=kShot?'':'hidden';const dd=kShot?d:10000,sp=kShot?1100:Math.trunc(Math.trunc((Math.trunc(dd/32)+260)*255/1100)*1100/255),e=kNew&&sp<700?Math.trunc(sp/18):Math.trunc(sp/(kNew?cl(held,4,10):cl(2*held-6,4,18))),n=()=>Math.random()*(2*e+1)-e;kK=[];let ok=0;const ty=kShot?1100:0,l=Math.hypot(dd,ty);for(let i=0;i<400;i++){const vx=dd/l*sp+n(),vy=ty/l*sp+n(),y=vy/vx*dd,g=kShot?Math.abs(y)<1500:Math.abs(y)<650;ok+=g;kK.push([y,g])}const p=Math.round(ok/4);$('kR').textContent=p+'%';
  $('kSay').textContent=kShot?`of shots at the corner go between the posts, before any keeper gets involved. ${held<7?'Rushed, so wild.':held>=12?'Fully settled: as good as it gets.':'Getting steadier.'}`:`of passes arrive where a standing teammate can reach them. ${kNew?'A gentle pass is now always accurate, however quickly you play it. Passing is worth it again.':p<70?'This is the accident: passing quickly was punished, so they stopped.':'Wait long enough and passing is safe. But by then a defender has arrived.'}`}
 $('kH').oninput=$('kD').oninput=kicks;for(const[a,b,v]of[['kS','kP',true],['kP','kS',false]])$(a).onclick=()=>{kShot=v;$(a).setAttribute('aria-pressed',true);$(b).setAttribute('aria-pressed',false);kicks()};for(const[a,b,v]of[['kNow','kOld',true],['kOld','kNow',false]])$(a).onclick=()=>{kNew=v;$(a).setAttribute('aria-pressed',true);$(b).setAttribute('aria-pressed',false);kicks()};kicks();
@@ -177,7 +177,7 @@ stage('kickC',w=>cl(w*.6,240,430),s=>{const{g,w,h}=s,dd=kShot?$('kD').value*1000
 const bars=(rows,max=100)=>'<div class="bar">'+rows.map(([n,v,c,t])=>`<span>${n}</span><div><i style="width:${Math.max(v/max*100,11)}%;background:${c}">${t??v+'%'}</i></div>`).join('')+'</div>';
 $('tries').innerHTML='<div class="two">'+`<div><h3>Does passing pay?</h3>${bars([['Season 3 rules',5,'#a9c9b0'],['Season 4 rules',88,A],['Season 5 rules',45,'#ffc085']])}<p class="note">How often the passing side won, counting only matches with a winner (400 played per season). Season 5 is close to even, and I haven't found out why yet. The trained teams still choose to pass.</p></div><div><h3>Chosen passes per match</h3>${bars([['Season 3',0,'#a9c9b0','0'],['Season 5',74,A,'74']],80)}<p class="note">Both teams together. 84% of them arrive, and 82% of goals come after one.</p></div></div>`;
 
-// ================= exam =================
+// ---- exam ----
 let xs=[],xHard=false;const avgOf=(d,n)=>d+gauss()*2/Math.sqrt(n),pc=d=>{const a=avgOf(d,100);return{v:a,ok:a>.2&&(!xHard||avgOf(d,400)>.2)}};for(const[a,b,v]of[['xEasy','xStrict',false],['xStrict','xEasy',true]])$(a).onclick=()=>{xHard=v;$(a).setAttribute('aria-pressed',true);$(b).setAttribute('aria-pressed',false);xI()};
 const xI=()=>{const v=$('xI').value/100;$('xIv').textContent=(v>0?'+':'')+v.toFixed(2)+' goals per match';xs=[];$('xSay').textContent='Each dot will be one student, placed by his average in the first 100 matches. Green dots become champion.'};$('xI').oninput=xI;xI();
 const hold=n=>{for(let i=0;i<n;i++)xs.push(pc($('xI').value/100));xs=xs.slice(-600);const p=xs.filter(v=>v.ok).length,d=$('xI').value/100,l=xs.at(-1),r=Math.round(1000*p/xs.length)/10;$('xSay').textContent=n===1?`This student averaged ${l.v>0?'+':''}${l.v.toFixed(2)}. ${l.ok?'New champion.':l.v>.2?'He passed the first exam, but the second one caught him.':'Fail: the champion stays.'}`:`${r}% became champion. `+(d<=0?(xHard?'Almost nobody gets through by luck now.':'None of them were really better, so every one of these is pure luck. Now switch to two exams.'):xHard&&d<.25?'The price of being strict: small real improvements mostly fail too.':'A real improvement gets through more often than not, and a big one nearly always.')};
@@ -185,13 +185,13 @@ $('xGo').onclick=()=>hold(1);$('xMany').onclick=()=>hold(200);
 stage('examC',w=>cl(w*.4,170,230),s=>{const{g,w,h}=s;g.fillStyle='#081c0f';g.fillRect(0,0,w,h);const x=v=>w*(.5+(v-.2)/2.2),b={};g.fillStyle='#8fdc9d22';g.fillRect(x(.2),0,w,h);g.strokeStyle='#8fdc9d';g.lineWidth=2;g.beginPath();g.moveTo(x(.2),0);g.lineTo(x(.2),h-26);g.stroke();const R0=xs.length>80?2.3:5,st=xs.length>250?2:xs.length>80?2.8:10;for(const{v,ok}of xs){const k=Math.round(x(v)/(R0*2.1)),n=b[k]=(b[k]||0)+1;g.beginPath();g.arc(k*R0*2.1,h-34-(n-1)*st,R0,0,7);g.fillStyle=ok?'#8fdc9d':'#ff9b85';g.fill()}g.font='14px Barlow,sans-serif';g.fillStyle='#fff';g.textBaseline='top';g.textAlign='left';g.fillText('pass',x(.2)+10,10);g.textAlign='right';g.fillText('fail',x(.2)-10,10);g.textBaseline='alphabetic';g.textAlign='center';for(const v of[-.5,0,.5,1])g.fillText((v>0?'+':'')+v,x(v),h-8)});
 const li=[...$('loop').children];let lp=0;setInterval(()=>{li.forEach((l,i)=>l.className=i===lp?'on':'');if(!still)lp=(lp+1)%li.length},1600);
 
-// ================= cpu =================
+// ---- cpu ----
 stage('cpuC',w=>w<620?230:250,(s,dt)=>{const{g,w,h}=s;s.t=(s.t||0)+(still?0:dt*26);const span=w<620?160:330,x=t=>(t-s.t+span*.72)/span*w,R0=[['Match',44,'#ffe94a'],['Radio',98,B],['Learning',152,A]];g.fillStyle='#081c0f';g.fillRect(0,0,w,h);const lh=36;
  for(let k=Math.floor((s.t-span)/100);k<s.t/100+4;k++){const t=k*100,think=.4+((k*37%17+17)%17)/60;g.strokeStyle='#ffffff33';g.lineWidth=1;g.beginPath();g.moveTo(x(t),20);g.lineTo(x(t),h-30);g.stroke();g.fillStyle='#cfe5d3';g.font='14px Barlow,sans-serif';g.textAlign='left';g.textBaseline='alphabetic';if(k>=0)g.fillText('turn '+k,x(t)+4,h-12);
   const cuts=[[t,think+1.2]];for(let r=20;r<100;r+=20)cuts.push([t+r,.8]);const box=(a,b,y,c)=>{g.fillStyle=c;g.fillRect(x(a),y,Math.max(3,(b-a)/span*w),lh)};box(t,t+think,R0[0][1],R0[0][2]);for(let r=0;r<100;r+=20)box(t+r+(r?0:think),t+r+(r?.8:think+1.2),R0[1][1],R0[1][2]);cuts.forEach(([a,d],i)=>box(a+d,i<4?cuts[i+1][0]:t+100,R0[2][1],R0[2][2]))}
  g.fillStyle='#fff';g.fillRect(w*.72-1,14,2,h-44);g.font='800 18px "Barlow Condensed",sans-serif';g.textAlign='left';g.textBaseline='alphabetic';for(const[n,y]of R0){g.fillStyle='#081c0fd9';const q=g.measureText(n).width;g.fillRect(6,y-19,q+10,19);g.fillStyle='#fff';g.fillText(n,11,y-4)}});
 
-// ================= quiz and map =================
+// ---- quiz and map ----
 const Q=[['The C3 and C6 never send each other player positions. Why does it still work?',['They guess, then correct','Same start, same moves, same rules give the same match','The laptop sends the positions'],1,'Each chip calculates every position itself. Only 30 bytes of wishes per team travel.'],
 ['Why whole numbers instead of decimals?',['They are more accurate','They save battery','Every chip gets exactly the same answer'],2,"Decimals can round differently in the last digit, and you saw what one millimetre does."],
 ['You change the foul rule in core/match.h. What else must you change so the boards, the laptop and the checker agree?',['chip.cpp, sim.cpp and live.py','Nothing. They all use that one file','Only the viewer'],1,'One file holds the rules and everyone includes it. You do need to rebuild, and retrain the brains.'],

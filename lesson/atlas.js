@@ -1,4 +1,4 @@
-// ================= the map of every file =================
+// ---- the map of every file ----
 const ZONES=[['Rules and minds','core/'],['Trained brains','brains/'],['Training','tools/ and kaggle/'],['The boards','firmware/ and flash.sh'],['Playing and checking','tools/ and the rest'],['The screens','viewer/']];
 // id, path, zone, short, how it works, takes, gives, real code, example
 const FILES=[
@@ -60,7 +60,7 @@ stage('wires',()=>$('atlas').offsetHeight,(s,dt)=>{if(Math.abs($('atlas').offset
  if(trip){const T=TRIPS[trip];for(let i=1;i<=tAt;i++)if(T[i][0]!==T[i-1][0])wire(T[i-1][0],T[i][0],i===tAt?'#ffe94a':'#ffe94a66',i===tAt?4:2,i===tAt)}
  else for(const e of EDGE)if(e[0]===aSel)wire(e[0],e[1],A,3,1);else if(e[1]===aSel)wire(e[0],e[1],B,3,1)});
 
-// ================= one pass, followed through every file =================
+// ---- one pass, followed through every file ----
 let F,fAt=0,fT=0;const hx=v=>(v&255).toString(16).padStart(2,'0');
 function findPass(){for(let t=0;t<60;t++){const g=new CF.Game(rs(),BR.c3,BR.c6),m=g.m,skip=200+Math.random()*1500|0;for(let i=0;i<skip;i++)g.tick();
  for(let i=0;i<1400&&!g.over;i++){const o=m[CF.OWN],want=m[T]%2===0&&o>5&&!m[CF.DEAD]&&m[CF.HELD]>4;const snap=want?m.slice():0,before=want?g.next:0;g.tick();if(!want)continue;const a=g.next[1],k=(o-5)*6;if(!(a[k+4]>0&&a[k+4]<255))continue;
@@ -89,7 +89,7 @@ stage('followC',.53,(s,dt)=>{flat(s);fT+=dt;const g=s.g,play=fAt>5,n=play?(still
  for(let p=0;p<10;p++)disc(s,...at(p*8),p);const[ox,oy]=at(F.o*8);g.strokeStyle='#ffe94a';g.lineWidth=3;g.beginPath();g.arc(s.X(ox),s.Y(oy),Math.max(13,950*s.k),0,7);g.stroke();
  const[bx,by]=at(CF.BX);ball(s,bx,by);g.font='600 15px Barlow,sans-serif';g.fillStyle='#fff';g.textAlign='left';g.textBaseline='top';g.fillText(turn>.5?'As C6 sees it: attacking to the right':play?'The real match, '+((i-F.kick)/20).toFixed(1)+' s after the kick':'The real match: C6 attacks to the left',s.X(0)+10,s.Y(0)+10)});
 
-// ================= flight =================
+// ---- flight ----
 let fly='lob',flyT=0;const FLYK={floor:'Pass on the floor',lob:'Lob',low:'Low shot',high:'High shot'};
 $('flyK').innerHTML=Object.entries(FLYK).map(([k,v])=>`<button data-k="${k}">${v}</button>`).join('');
 function flight(){const d=$('flyD').value*1000,tr=Math.trunc,shot=fly==='low'||fly==='high';let v,vz=0;if(shot){v=1100;if(fly==='high'){const t=tr(d/1100)+1;vz=2*cl(tr((tr(1400/t)+tr(25*t/2))/2),1,255)}}else if(fly==='lob'){v=tr(1100*cl(tr(tr(tr(d*106/100)/26)*255/1100),1,250)/255);vz=324}else v=tr(1100*cl(tr((tr(d/32)+260)*255/1100),1,250)/255);
@@ -104,7 +104,7 @@ stage('flyC',w=>cl(w*.4,230,380),(s,dt)=>{const{g,w,h}=s,f=flight(),span=Math.ma
  const q=$('flyM').value*1000;man(0,A,'kicks');man(q,B,'defender');if(f.shot){g.strokeStyle='#fff';g.lineWidth=5;g.beginPath();g.moveTo(X(f.d),Z(0));g.lineTo(X(f.d),Z(2000));g.lineTo(X(f.d)+50,Z(2000));g.stroke();g.fillStyle='#fff';g.textAlign='center';g.fillText('goal',X(f.d),h-11)}else man(f.d,A,'teammate');
  const P=f.pts.filter(p=>p[0]<=f.d+(f.shot?0:1200));g.strokeStyle='#ffffffaa';g.setLineDash([5,6]);g.lineWidth=2;g.beginPath();P.forEach((p,i)=>i?g.lineTo(X(p[0]),Z(p[1]+110)):g.moveTo(X(p[0]),Z(p[1]+110)));g.stroke();g.setLineDash([]);const n=still?P.length-1:flyT*20%(P.length+14),i=Math.min(P.length-1,Math.floor(n)),a=P[i],b=P[Math.min(i+1,P.length-1)],r=Math.min(1,n-i);g.beginPath();g.arc(X(a[0]+(b[0]-a[0])*(i<P.length-1?r:0)),Z(110+a[1]+(b[1]-a[1])*(i<P.length-1?r:0)),Math.max(5,120*kz),0,7);g.fillStyle='#fff';g.fill();g.strokeStyle='#10251a';g.lineWidth=1.5;g.stroke()});
 
-// ================= you are the referee =================
+// ---- you are the referee ----
 let rf=[9000,7000];const area=(x,y)=>{y=Math.abs(y-10000);y=Math.max(0,y-1500);return x*x+y*y<=36e6};
 function verdict(){const n=+$('refN').value,[x,y]=rf;$('refNv').textContent=n;if(area(x,y))return['Penalty',[6000,10000],'It happened inside C3\'s own area. The ball goes to the 6 m mark, only the keeper may stand in the way, and it doesn\'t count towards the five.'];if(n<5)return['Free kick',[x,y],`That's foul number ${n+1} this half. C6 kicks from the spot, and every C3 player must be 5 m away. ${n===4?'C3 has now used up all five. The next one hurts.':''}`];if(x<10000)return['Free shot from the spot',[x,y],`Foul number ${n+1}. From the sixth, no defenders may help. It happened closer than 10 m, so C6 shoots from right there.`];return['10 metre shot',[10000,10000],`Foul number ${n+1}. From the sixth, the ball goes to the 10 m mark and only the keeper may defend. Even a harmless foul at the far end now gives away a shot.`]}
 function refSay(){const[t,,s]=verdict();$('refT').textContent=t;$('refP').textContent=s}$('refN').oninput=refSay;refSay();
@@ -112,7 +112,7 @@ const rfs=stage('refC',.53,s=>{flat(s);const g=s.g,[t,p]=verdict();g.beginPath()
 rfs.c.onclick=e=>{const r=rfs.c.getBoundingClientRect();rf=[cl((e.clientX-r.left-rfs.X(0))/rfs.k,0,40000),cl((e.clientY-r.top-rfs.Y(0))/rfs.k,0,20000)];refSay()};
 $('refR').onclick=()=>{rf=[Math.random()*24000,1000+Math.random()*18000];$('refN').value=Math.random()*8|0;refSay()};
 
-// ================= kaggle race =================
+// ---- kaggle race ----
 const RACE=[['Kaggle, processor',113,'#8fa896'],['Your laptop',267,B],['Kaggle, one T4 card',1988,'#ffc085'],['Kaggle, two cards, real training',3200,A]],GOALN=368640;let rT=0;
 $('raceGo').onclick=()=>rT=0;
 stage('raceC',w=>w<560?300:270,(s,dt)=>{const{g,w,h}=s;rT+=dt*60;if(still)rT=1e5;g.fillStyle='#081c0f';g.fillRect(0,0,w,h);const rh=(h-44)/4;g.textBaseline='alphabetic';RACE.forEach(([n,v,c],i)=>{const y=10+i*rh,p=Math.min(1,v*rT/GOALN),end=GOALN/v;g.font='600 15px Barlow,sans-serif';g.textAlign='left';g.fillStyle='#fff';g.fillText(n,12,y+16);g.textAlign='right';g.fillStyle=p>=1?'#8fdc9d':'#cfe5d3';g.fillText(p>=1?'done in '+(end<90?Math.round(end)+' s':(end/60).toFixed(end<600?1:0)+' min'):Math.round(v*rT).toLocaleString('en'),w-12,y+16);g.fillStyle='#173524';g.beginPath();g.roundRect(12,y+23,w-24,rh-32,5);g.fill();if(p>.004){g.fillStyle=c;g.beginPath();g.roundRect(12,y+23,(w-24)*p,rh-32,5);g.fill()}});
@@ -121,5 +121,5 @@ const LEAG=[['The rival, right now',5,A,'The main exam question.'],['The rival, 
 $('leag').innerHTML=LEAG.map(l=>`<li style="--c:${l[2]}"><b><i>${'<u></u>'.repeat(l[1])}</i>${l[1]} of 16: ${l[0].toLowerCase()}</b>${l[3]}</li>`).join('');
 $('trial').innerHTML=`<div class="two"><div><h3>C3 against the season 5 C6</h3>${bars([['Before',36,'#e0a878','won 36%'],['After 8 minutes',46,A,'won 46%']])}</div><div><h3>C6 against the season 5 C3</h3>${bars([['Before',42.5,'#8fbfe0','won 42%'],['After 8 minutes',50,B,'won 50%']])}</div></div>`;
 
-// ================= words =================
+// ---- words ----
 $('words').innerHTML=[['Deterministic','Same input, same output, always.','Seed 150 gives C3 1-2 C6 on every computer.'],['Lockstep','Everyone waits until all moves for this turn are in.','Online strategy games do it too. That\'s why one slow player freezes everybody.'],['Hash','A short fingerprint of a lot of data.','108 numbers become one short code, like 1fc8b5e1. Move the ball 1 mm and it\'s a different word.'],['Seed','The number that decides every "random" dice roll.','Both chips agree on one at kick-off, so they share the luck.'],['Inference','Using a trained network.','Five players deciding: about half a millisecond on the chip.'],['Weights','The numbers in a network that training changes.','Yours has 492. Chatbots have billions, with the same multiply and add.'],['Evolution strategies','Nudge, test, lean towards what worked.','What both your boards and Kaggle are doing.'],['Reward hacking','Doing well on the score without doing what you meant.','Season 2 stopped passing, because passing was a bad deal.'],['Overfitting','Learning the test, not the subject.','A C3 that beats one C6 but loses to its own older self.'],['Standard error','How far off an average probably is, because of luck.','Play 4 times more matches and it halves.'],['Imitation learning','Copy an expert first, improve later.','copy.cpp watching a coach.'],['Parallel','Many things at the same time.','8 matches on your laptop, 8,192 on one graphics card.']].map(([a,b,c])=>`<div><h3>${a}</h3><p>${b}</p><p class="note">${c}</p></div>`).join('');

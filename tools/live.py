@@ -120,7 +120,7 @@ def handle(port, line):
             print(f"  GOAL  {a} - {b}", flush=True)
     elif kind == "R" and len(f) == 4:
         finish(int(f[0]), port, f[1], (int(f[2]), int(f[3])))
-    elif kind == "F" and len(f) == 2:  # over Bluetooth: the score, without the proof
+    elif kind == "F" and len(f) == 2:  # the final score, over Bluetooth
         print(f"FULL TIME  {NAMES[0]} {f[0]} - {f[1]} {NAMES[1]}", flush=True)
     elif kind == "B" and len(f) == 3:
         seed, team = int(f[0]), int(f[1])
@@ -161,7 +161,7 @@ def listen(path):
                         try:
                             handle(path, raw.decode("ascii").strip())
                         except (ValueError, IndexError):
-                            pass  # a damaged line; the next one is 0.1 s away
+                            pass  # a damaged line: wait for the next
         except OSError as e:
             print(f"  [{os.path.basename(path)}] {e.strerror}, retrying", flush=True)
         time.sleep(1)

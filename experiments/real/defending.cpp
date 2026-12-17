@@ -1,3 +1,4 @@
+// Do they defend? Counts the players between the ball and their goal.
 #include <cstdio>
 #include BC3
 #include BC6

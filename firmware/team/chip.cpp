@@ -3,9 +3,9 @@
 // five players want to do, by ESP-NOW radio (no router needed). Neither chip
 // moves on until it has the other's message, so nobody gets a head start.
 //
-// A live match needs only a little of the chip's time. The rest goes to the
-// learner, which plays practice matches in the background (see core/learner.h).
-// Better brains are saved in flash and sent to the rival, who studies them.
+// The time left over goes to the learner, which plays practice matches in the
+// background (core/learner.h). Better brains are saved in flash and sent to the
+// rival, who studies them.
 //
 // The C6 also shows the match live: on its own Wi-Fi network, and over Bluetooth.
 #pragma GCC optimize("O3")
@@ -39,8 +39,8 @@ static const cf::Brain &FACTORY = BRAIN_C6, &FACTORY_RIVAL = BRAIN_C3;
 
 using namespace cf;
 
-constexpr uint32_t MAGIC = 0x43463038;  // change when the messages or rules change
-constexpr uint32_t RULES = 0x43463038;  // change when the rules change: ERASES learned brains
+constexpr uint32_t MAGIC = 0x43463038;  // version of the radio messages and the rules
+constexpr uint32_t RULES = 0x43463038;  // version of the rules: a new one erases learned brains
 constexpr bool HOST = ME == 1;          // this chip serves the live page
 constexpr const char* WIFI_NAME = "ChipFootball";
 #if __has_include("wifi_password.h")
@@ -583,7 +583,7 @@ void setup() {
   brainInbox = xQueueCreate(4, sizeof(BrainPacket));
   brainLock = xSemaphoreCreateMutex();
 
-  // Use the saved brain, unless the laptop has installed different teams.
+  // Use the saved brain, unless different teams were installed.
   flash.begin("football");
   uint32_t base = hashBrain(FACTORY) ^ RULES;
   latest = FACTORY;
@@ -625,8 +625,8 @@ void setup() {
   s.pairs = 2, s.updates = 1, s.examMatches = 2, s.passMark = -100000, s.finalMatches = 0;
 #endif
   learner.begin(latest, rivalBrain, s, esp_random());
-  // The learner uses every spare moment, so the idle task rarely runs. The
-  // watchdog must not mistake that for a crash.
+  // The learner uses every spare moment. The watchdog must not mistake that for
+  // a crash.
   disableCore0WDT();
   xTaskCreate(learnForever, "learner", 8192, nullptr, 1, nullptr);
   if (HOST) xTaskCreate(serveForever, "web", 8192, nullptr, 2, nullptr);

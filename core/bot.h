@@ -1,12 +1,11 @@
-// Chip Football: hand-written team brain.
-// This is the "coach" the learning teams will have to beat in step 2.
+// Chip Football: the hand-written coaches, and the instincts every team shares.
 #pragma once
 #include "match.h"
 
 namespace cf {
 
-// A team's personality. ATTACKING presses in pairs and shoots from far out.
-// PATIENT holds a high line, presses with one player and waits for a closer shot.
+// A coach's style. ATTACKING shoots from further out and looks for forward
+// passes. PATIENT passes earlier and waits for a closer shot.
 struct Style {
   int pressers;         // how many players chase the ball
   int32_t shootRange;   // furthest distance for a shot
@@ -17,15 +16,15 @@ struct Style {
 
 constexpr Style ATTACKING = {2, 13000, 2600, 70, 2000};
 constexpr Style PATIENT = {2, 11000, 3600, 40, 3000};
-constexpr Style SOLO = {2, 13000, 0, 70, 2000};  // never passes: a habit worth punishing
+constexpr Style SOLO = {2, 13000, 0, 70, 2000};  // never passes
 
 constexpr Vec GOAL_THEIRS = {PITCH_L, PITCH_W / 2};
 constexpr Vec GOAL_MINE = {0, PITCH_W / 2};
 
-// A kick over the rivals' heads that comes down at the target, about 1.3 s later.
+// A lob comes down at its target after about 1.3 s.
 constexpr int LOB_TICKS = 26;
 CF_HOT void lobTo(PlayerAction& a, Vec from, Vec to);
-// Restarts that go straight at goal, and restarts that may not.
+// Restarts that must go at goal, and restarts that may.
 CF_HOT bool mustShoot(const View& v) { return v.dead == PENALTY || v.dead == TEN_METRES; }
 CF_HOT bool mayShoot(const View& v) { return v.dead != KICK_IN && v.dead != CLEARANCE && v.dead != INDIRECT_KICK; }
 
@@ -41,7 +40,7 @@ CF_HOT void runTo(PlayerAction& a, Vec from, Vec to) {
   aim(a.mx, a.my, d, l > 900 ? 127 : l * 127 / 900);  // slow down on arrival
 }
 
-// Nobody sprints all match: away from the ball, players jog into position.
+// Away from the ball, players jog to save energy.
 CF_HOT void jog(const View& v, PlayerAction& a, Vec me) {
   int32_t far = dist(me, v.ball);
   if (far < 6000) return;
@@ -128,9 +127,8 @@ CF_HOT Vec freest(const View& v, int from) {
   return {clampi(best.x, 800, PITCH_L - 800), clampi(best.y, 800, PITCH_W - 800)};
 }
 
-// Instinct for a ball in the air: if it is about to reach him, what does he do
-// with it? Heads or volleys at goal from close, heads it clear near his own goal,
-// and otherwise heads it to the teammate with most room.
+// Instinct for a ball in the air: close to goal, head or volley it at goal.
+// Elsewhere, head it to the teammate with most room.
 CF_HOT void inTheAir(const View& v, TeamAction& out) {
   if (v.owner >= 0 || v.dead || v.z + v.vz < FOOT_HIGH) return;
   Vec soon = v.ball + v.ballVel;
@@ -162,7 +160,7 @@ CF_HOT void withBall(const View& v, const Style& s, int i, PlayerAction& a) {
   if (i == 0) {
     if (tryPass(v, s, i, 1800, a)) return;
     runTo(a, me, {3000, PITCH_W / 2});
-    if (v.held > 40) lobTo(a, v.ball, freest(v, i));  // the four seconds are running out
+    if (v.held > 40) lobTo(a, v.ball, freest(v, i));  // four seconds are nearly up
     return;
   }
   if (mustShoot(v)) {
@@ -234,7 +232,7 @@ CF_HOT TeamAction think(const View& v, const Style& s) {
   bool chasing[TEAM] = {};
   if (!mine) {
     for (int n = 0; n < s.pressers; n++) {
-      if (n > 0 && v.ball.x > 24000) break;  // only hunt in pairs near our own goal
+      if (n > 0 && v.ball.x > 24000) break;  // no hunting in pairs far upfield
       int best = -1;
       for (int i = 1; i < TEAM; i++)
         if (!chasing[i] && i != v.barred && (best < 0 || dist(v.me[i], goingTo) < dist(v.me[best], goingTo)))

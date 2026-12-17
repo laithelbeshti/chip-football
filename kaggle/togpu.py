@@ -1,4 +1,4 @@
-"""Makes a graphics card copy of the game's code. The rules themselves are not touched."""
+"""Makes a graphics card copy of the game's code. The originals are not touched."""
 import os,re,shutil
 shutil.copytree("src","gpu",dirs_exist_ok=True)
 for f in ("core/match.h","core/bot.h","core/brain.h"):

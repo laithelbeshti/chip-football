@@ -1,3 +1,4 @@
+/* Memory layout for mini.cpp: everything in one block, starting at 0. */
 SECTIONS
 {
   . = 0;

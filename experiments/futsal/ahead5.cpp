@@ -1,5 +1,5 @@
-// A player with the ball tries every option in simulated futures, then picks.
-// Same brains otherwise. Shows how much better the choices could be.
+// How much better could the choices be? A player with the ball tries every
+// option in simulated futures, then picks.
 #include <algorithm>
 #include <initializer_list>
 #include <atomic>

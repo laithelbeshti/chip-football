@@ -40,7 +40,7 @@ make test                # checks the rules over thousands of matches
 All the rules live in [`core/match.h`](../core/match.h), with the interesting numbers at the top. Let's play on a smaller planet. Change this line:
 
 ```cpp
-constexpr int32_t GRAVITY = 25;          // mm per tick, every tick
+constexpr int32_t GRAVITY = 25;                 // mm per tick, every tick
 ```
 
 to `8`, then run `make play3d SEED=1236` again. The winner becomes the loser: 3 - 4. The same players, confused by the physics.

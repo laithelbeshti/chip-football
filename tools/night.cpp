@@ -1,8 +1,7 @@
 // Simulates nights of on-chip learning on the laptop.
 //   night [practice matches per night]
-// Tries several settings, each on separate simulated nights, and then measures
-// the new brain on matches it has never seen. The rival does not learn here, so
-// any gain comes from the learning.
+// Tries several settings, then measures each new brain on matches it has never
+// seen. The rival does not learn, so any gain comes from the learning.
 #include <atomic>
 #include <cstdio>
 #include <cstdlib>

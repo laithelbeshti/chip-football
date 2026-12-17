@@ -1,10 +1,9 @@
 // Chip Football 3D: turns a match (positions 10 times a second, plus events)
 // into players that run, pass, shoot, slide and dive.
 //
-// Nothing here decides anything. Every move on screen comes from something that
-// happened in the match. An event is known a moment before it is shown, so a
-// player can swing his leg back before the kick. Live matches are shown a
-// little over a second late for the same reason.
+// Every move on screen comes from something that happened in the match. Events
+// are known a moment before they are shown, so a player can swing his leg back
+// before the kick. That is why live matches run a little over a second late.
 "use strict";
 (() => {
   const $ = id => document.getElementById(id);
@@ -183,7 +182,7 @@
     return o;
   }
   function heightAt(tick) {
-    if (F.length && F[0].length > 23) {  // since season 5 the match itself knows
+    if (F.length && F[0].length > 23) {  // the match says when a keeper holds it
       const f = clamp(tick / R.tpf, 0, F.length - 1), i = Math.floor(f), a = at(i), b = at(i + 1);
       if (a[22] >= 0 && a[24]) return R_BALL + 0.9;
       return R_BALL + (a[23] + ((gap(a, b, 20) > 400 ? a[23] : b[23]) - a[23]) * (f - i)) / 100;

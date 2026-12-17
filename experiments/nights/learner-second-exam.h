@@ -1,4 +1,4 @@
-// Chip Football: learning small enough to run on the chip itself.
+// The on-chip learner with an optional second exam, for nights.cpp.
 // 1. Nudge the brain a little in a random direction, and in the opposite one.
 // 2. Both versions play the same practice matches. Remember which did better.
 // 3. After a batch of these, move the student towards what worked.
@@ -15,7 +15,7 @@ struct LearnerSettings {
   int stride = 6;         // average size of an update, per weight
   int updates = 8;        // updates between exams
   int examMatches = 100;  // exam matches for each of student and champion
-  int confirm = 0;  // fresh matches of a second, stricter exam
+  int confirm = 0;        // fresh matches of a second, stricter exam
   int confirmMark = 20;
   int passMark = 10;      // how clear the win must be: tenths of a standard error
   int attack = 100, defence = 100;  // personality: value of a goal for / against
@@ -87,14 +87,13 @@ class Learner {
   int32_t pull[BRAIN_SIZE];  // which way each weight wants to move
 
   const Brain& nudged(uint32_t noise, int size) {
-    trial.back = student.back;  // the team's shape is the coach's order, not learned
+    trial.back = student.back;  // fixed, not learned
     for (int i = 0; i < BRAIN_SIZE; i++)
       trial.w[i] = (int16_t)(student.w[i] + (nextRandom(noise) & 0x10000 ? size : -size));
     return trial;
   }
 
   // Mostly the rival, sometimes a coach, so they don't forget the basics.
-  // Adding old brains to the mix was tried, and made a night less useful.
   int32_t practice(const Brain& b, uint32_t seed, int i) {
     Mind opponent = i % 8 == 3 ? coach(ATTACKING) : (i % 8 == 7 ? coach(PATIENT) : learned(rival));
     return playHalf(b, opponent, i & 1, seed);

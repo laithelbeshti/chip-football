@@ -1,4 +1,4 @@
-"""Season 4 brains -> season 5: two new inputs (lob, high shot), at first a slight dislike."""
+"""Adds two inputs to a brain (lob, high shot), starting with a slight dislike of both."""
 import re, struct, sys
 H, OLD, NEW, MOVE = 12, 16, 18, 18
 for t in ("c3", "c6"):
