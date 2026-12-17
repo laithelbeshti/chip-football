@@ -137,21 +137,21 @@ For the big jumps there's `kaggle/`: the same C++ rules, translated for graphics
 
 After **11 hours** of that, the new C3 United beat the old Sporting C6 in 82% of its matches, and the new C6 beat the old C3 in 79%. Those are the teams in this repository.
 
-A brain with twice the neurons trained just as long, on the same seeds. Its C6 discovered that you can't lose the ball if you never shoot: 99 passes and 1.7 shots a match. We kept the small one.
+A brain with twice the neurons trained just as long, on the same seeds. Its C6 discovered that you can't lose the ball if you never shoot: 99 passes and 1.7 shots a match. I kept the small one.
 
 ## Match report: how the robots kept cheating
 
 *A learner doesn't learn football. It learns your rules.*
 
-| | What we wanted | What they did |
+| | What I wanted | What they did |
 |---|---|---|
 | **Season 1** | Score goals | Shot from everywhere, instantly. Shooting was free. |
 | **Season 2** | Calm down before shooting | One man ran with the ball until he scored. Passing had quietly become a bad deal, and nine different rewards couldn't bring it back. |
 | **Season 3** | Keep positions, so they pass | Zero real passes. The counter said it worked. It was counting wild shots that hit a teammate. |
-| **Season 4** | Stop bribing, change the rules | 🎉 Real passing. Then someone noticed that only one player ever defended. |
+| **Season 4** | Stop bribing, change the rules | 🎉 Real passing. Then I noticed that only one player ever defended. |
 | **Season 5** | Real futsal laws | Lobs turned out to be unstoppable: up to 97 a match. Now it's under 2. |
 
-Twice, the bug wasn't found by a test. It was found by a human watching the match and saying *"hang on, why does nobody pass?"*
+Twice, the bug wasn't found by a test. It was found by me, watching the match and saying *"hang on, why does nobody pass?"*
 
 The test that settled it needs no learning at all: let a coach play himself, but forbid one side to pass. If passing loses there, no reward will ever teach it. Everything that was tried, including what failed, is in [`experiments/NOTES.md`](experiments/NOTES.md).
 

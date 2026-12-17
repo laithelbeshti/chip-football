@@ -53,7 +53,7 @@ Run nightfall again after every change to rules or brains.
 
 ## Nobody defended (season 4, second part)
 
-The user saw it: teams defended with one player. Nobody was closer to the goal than
+I saw it while watching: teams defended with one player. Nobody was closer to the goal than
 the ball in 86-95% of rival attacks (`real/defending.cpp`). Getting back lost matches
 (C6 with 3 back: 15 won, 338 lost against itself), so evolution dropped it.
 

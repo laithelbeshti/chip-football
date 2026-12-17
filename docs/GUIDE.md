@@ -63,12 +63,12 @@ The brains were trained for the *old* rules. To see what your new ones really te
 make school
 ```
 
-This replaces the teams in `brains/` with your own (`git checkout brains` brings ours back). It does what we did:
+This replaces the teams in `brains/` with your own (`git checkout brains` brings mine back). It does what I did:
 
 1. **Copy a coach.** A newborn brain watches a hand-written coach and learns to predict what he'd do. C3 copies the attacking one, C6 the patient one.
 2. **Practise.** Nudge all the weights at random, play, keep what helped. Thousands of times.
 
-Here's our own test run, from nothing, on an 8-thread laptop:
+Here's my own test run, from nothing, on an 8-thread laptop:
 
 | Time | C3 beats the attacking / patient coach | C6 beats them |
 |---|---|---|
@@ -92,7 +92,7 @@ python3 kaggle/push.py my-training 1 12 128   # name, hours, neurons, pairs of n
 
 **Shopping list:** one ESP32-C3 board, one ESP32-C6 board, two USB cables. No wires, no soldering. You need one of each, because the chip type decides which team it is.
 
-**Install the tools:** [arduino-cli](https://arduino.github.io/arduino-cli/latest/installation/) and the ESP32 package. We used version 3.3.12.
+**Install the tools:** [arduino-cli](https://arduino.github.io/arduino-cli/latest/installation/) and the ESP32 package. I used version 3.3.12.
 
 ```sh
 arduino-cli core install esp32:esp32 \
@@ -136,18 +136,18 @@ Want to write your own version, for another game or another chip? This order wor
 1. **The match, on a laptop.** One `step()` function, whole numbers only, dice from a seed. Test: the same seed gives the same result twice. → `core/match.h`
 2. **A fingerprint.** Squeeze the whole match into one number after every step. It finds every bug in the next steps for you. → `hashMatch`
 3. **Coaches, written by hand.** Simple if-then players. They prove the game is playable, and give learners someone to beat. → `core/bot.h`
-4. **Something to look at.** Do this early. Our two biggest problems were found by watching, not by tests. → `viewer/`
+4. **Something to look at.** Do this early. My two biggest problems were found by watching, not by tests. → `viewer/`
 5. **Ask if the rules are any good.** Let a coach who passes play one who doesn't. If the behaviour you want loses here, no training will ever produce it. → `experiments/real/duel.cpp`
 6. **The brain.** List the options, describe each with a few numbers, score them, take the best. → `core/brain.h`
 7. **Learning.** Copy a coach, then nudge and keep what helps. → `tools/copy.cpp`, `tools/train.cpp`
 8. **Two chips.** Send only what players want to do, never where they are. Repeat recent turns, compare fingerprints. → `firmware/team/chip.cpp`
 9. **Learning on the chip.** In the time the match leaves free, with an exam strict enough that luck can't pass it. → `core/learner.h`
 
-### What we'd tell ourselves on day one
+### What I'd tell myself on day one
 
-- **A silly habit is usually a rule's fault.** Ours stopped passing because running alone paid better.
-- **Check the thing that checks.** Our pass counter was wrong, and for a whole season we believed it.
-- **"It got better" needs a lot of matches.** 100 isn't enough. We now use thousands.
+- **A silly habit is usually a rule's fault.** Mine stopped passing because running alone paid better.
+- **Check the thing that checks.** My pass counter was wrong, and for a whole season I believed it.
+- **"It got better" needs a lot of matches.** 100 isn't enough. I now use thousands.
 - **Write down what failed.** [`experiments/NOTES.md`](../experiments/NOTES.md) is mostly that.
 
 For the interactive version of all this, install Node.js, run `sh lesson/build.sh` and open `build/lesson/index.html`.
